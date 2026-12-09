@@ -629,7 +629,7 @@ function makeDemo(){
  }
 }
 document.addEventListener('click',e=>{
- const t=e.target.closest('[data-act],[data-tab]');if(!t)return;
+ const t=e.target.closest('[data-act],.tabbar [data-tab]');if(!t)return;
  if(t.dataset.tab&&!t.dataset.act){tab=t.dataset.tab;history.replaceState(null,'','#'+tab);render();scrollTo({top:0});return}
  const a=t.dataset.act,k=t.dataset.k;
  if(a==='confirm'){if(confirmKey===k&&Date.now()-confirmT<4000){confirmKey=null;doConfirm(k)}else{confirmKey=k;confirmT=Date.now();if(k.startsWith('delc:'))t.textContent='למחוק?';else render();setTimeout(()=>{if(confirmKey===k&&Date.now()-confirmT>=4000){confirmKey=null;if(sheet.hidden)render()}},4100)}return}
