@@ -168,6 +168,9 @@ details.tips ul{margin:4px 0 8px;padding-inline-start:18px;font-size:14px;color:
 .pics figcaption{font-size:12px;color:var(--mute);margin-top:4px}
 .look{font-size:14px;color:#c9ccd3;margin:0 0 6px}.look b{color:var(--ink);font-weight:600}
 .credit{font-size:11px;color:var(--dim);margin:8px 0 0}
+.addx{background:var(--p1);border:1px dashed var(--line);border-radius:var(--r);padding:6px 16px 10px;margin-bottom:12px}
+.addx summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--a2);list-style:none}
+.addx summary::-webkit-details-marker{display:none}
 .vid{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:12px;background:#2a1a1a;color:#ffb3a3;font-size:14px;font-weight:600;text-decoration:none;border:1px solid #3d2422}
 .vid svg{width:16px;height:16px}
 .how{font-size:14px;color:#c9ccd3}
@@ -276,7 +279,7 @@ const EX={
  goblet:{he:'סקוואט גביע',en:'goblet squat',t:'משקולת יד',u:'ק״ג',rmin:10,rmax:12,start:6,inc:2,tips:['להחזיק משקולת אחת צמודה לחזה','ברכיים בכיוון האצבעות, עקבים על הרצפה','לרדת עם גב ישר כמה שנוח, עד שהירכיים מקבילות לרצפה']},
  cablerow:{he:'חתירה בישיבה בכבל',en:'seated cable row',t:'כבל',rmin:10,rmax:12,start:20,inc:5,tips:['גב זקוף וחזה קדימה','למשוך לבטן ולקרב שכמות בסוף התנועה','לא להתנדנד אחורה כדי להזיז את המשקל']},
  pecdeck:{he:'פרפר במכונה',en:'pec deck machine fly',t:'מכונה',rmin:10,rmax:12,start:15,inc:5,tips:['מרפקים מעט כפופים לאורך כל התנועה','ידיות בגובה החזה','לסחוט את החזה כשהידיים נפגשות ולחזור לאט']},
- legext:{he:'יישור ברכיים',en:'leg extension machine',t:'מכונה',rmin:10,rmax:12,start:15,inc:5,tips:['הברך מול ציר המכונה','ליישר עד הסוף ולהחזיק שנייה למעלה','לחזור לאט בלי לתת למשקולות להיטרק']},
+ legext:{he:'יישור ברכיים',en:'leg extension machine',t:'מכונה',rmin:10,rmax:12,start:5,inc:2.5,tips:['הברך מול ציר המכונה','ליישר עד הסוף ולהחזיק שנייה למעלה','לחזור לאט בלי לתת למשקולות להיטרק']},
  lateral:{he:'הרחקת כתפיים',en:'dumbbell lateral raise',t:'משקולות יד',u:'ק״ג ליד',rmin:12,rmax:15,start:2,inc:1,tips:['להרים עד גובה הכתפיים בלבד','מרפקים מעט כפופים, כפות ידיים כלפי מטה','משקל קל ותנועה נקייה, בלי תנופה']},
  abcrunch:{he:'כפיפות בטן במכונה',en:'ab crunch machine',t:'מכונה',rmin:12,rmax:15,start:10,inc:5,tips:['לכופף את הגב העליון, לא למשוך עם הידיים','לנשוף בכיווץ','לחזור לאט ולא לתת למשקל לנחות']},
  machrow:{he:'חתירה במכונה',en:'chest supported machine row',t:'מכונה',rmin:10,rmax:12,start:20,inc:5,tips:['חזה צמוד לכרית','למשוך את המרפקים לאחור לאורך הגוף','לקרב שכמות ולהחזיק שנייה']},
@@ -286,6 +289,10 @@ const EX={
  abductor:{he:'הרחקת ירכיים במכונה',en:'hip abductor machine',t:'מכונה',rmin:12,rmax:15,start:20,inc:5,tips:['גב צמוד למשענת, ידיים על הידיות','לפתוח את הברכיים החוצה לאט, להחזיק שנייה','לחזור בשליטה בלי שהמשקולות ייטרקו']},
  adductor:{he:'קירוב ירכיים במכונה',en:'hip adductor machine',t:'מכונה',rmin:12,rmax:15,start:20,inc:5,tips:['להתחיל בפתיחה נוחה, לא מתיחה מקסימלית','לסגור את הברכיים פנימה לאט ולסחוט','לחזור בשליטה עד הפתיחה ההתחלתית']},
  kickback:{he:'בעיטה לאחור בכבל',en:'cable glute kickback',t:'כבל',u:'ק״ג (לכל רגל)',rmin:12,rmax:15,start:5,inc:2.5,tips:['רצועת קרסול מחוברת לכבל התחתון, ידיים על העמוד','לדחוף את הרגל אחורה עם רגל כמעט ישרה, בלי להקשית את הגב','כל סט נעשה פעם עם רגל ימין ופעם עם שמאל']},
+ machcurl:{he:'יד קדמית במכונה',en:'machine preacher curl',t:'מכונה',rmin:10,rmax:12,start:10,inc:2.5,tips:['בית השחי צמוד לקצה הכרית, זרועות מונחות עליה','לכופף עד הסוף ולסחוט את היד הקדמית','לחזור לאט עד כמעט יישור, בלי לנעול מרפק']},
+ machtri:{he:'יד אחורית במכונה',en:'seated triceps extension machine',t:'מכונה',rmin:10,rmax:12,start:15,inc:2.5,tips:['מרפקים על הכרית ובקו עם ציר המכונה','ליישר את הידיים עד הסוף ולסחוט','לחזור לאט עד 90° בערך']},
+ hammercable:{he:'כפיפת פטישים בחבל',en:'cable rope hammer curl',t:'כבל',rmin:10,rmax:12,start:10,inc:2.5,tips:['חבל בגלגלת התחתונה, אגודלים כלפי מעלה','מרפקים צמודים לגוף ולא זזים','לעלות עד הכתפיים ולרדת לאט']},
+ vpushdown:{he:'פשיטת מרפקים בידית V',en:'v bar triceps pushdown',t:'כבל',rmin:10,rmax:12,start:12.5,inc:2.5,tips:['ידית V (משולש) בגלגלת העליונה','מרפקים צמודים לצדי הגוף כל הזמן','ליישר עד הסוף ולחזור לאט עד 90°']},
  curl:{he:'כפיפת מרפקים בכבל',en:'cable bicep curl',t:'כבל',rmin:10,rmax:12,start:10,inc:2.5,tips:['מרפקים צמודים לגוף ולא זזים','לכופף עד הסוף ולסחוט','לחזור לאט עד יישור כמעט מלא']},
  pushdown:{he:'פשיטת מרפקים בכבל',en:'tricep rope pushdown',t:'כבל',rmin:10,rmax:12,start:10,inc:2.5,tips:['מרפקים צמודים לצדי הגוף','ליישר את הידיים עד הסוף ולפתוח את החבל','לחזור עד 90° בלי שהמרפקים יעלו']}
 };
@@ -307,15 +314,19 @@ const LOOK={
  abductor:'מושב עם שתי כריות בצד החיצוני של הברכיים, שפותחים החוצה. כתוב עליה Abductor או Hip Abduction. לעיתים זו אותה מכונה כמו הקירוב, ורק מחליפים את מיקום הכריות.',
  adductor:'מושב עם שתי כריות בצד הפנימי של הברכיים, שסוגרים פנימה. כתוב עליה Adductor או Hip Adduction.',
  kickback:'עמוד כבלים עם הגלגלת למטה ורצועת קרסול (Ankle Strap). אם אין רצועה, שאל את המדריכים.',
+ machcurl:'מושב עם כרית משופעת שמניחים עליה את הזרועות, ומוט או ידיות מלפנים. כתוב עליה Biceps Curl או Preacher Curl.',
+ machtri:'מושב עם כרית למרפקים וידיות שדוחפים כלפי מטה וקדימה. כתוב עליה Triceps Extension או Triceps Press.',
+ hammercable:'עמוד כבלים: הגלגלת למטה ומחברים חבל (Rope).',
+ vpushdown:'עמוד כבלים: הגלגלת למעלה ומחברים ידית משולש (V-bar).',
  curl:'עמוד כבלים: מורידים את הגלגלת למטה ומחברים מוט קצר.',
  pushdown:'עמוד כבלים: מעלים את הגלגלת למעלה ומחברים חבל (Rope).'
 };
-const IMGS=new Set(['abductor','adductor','kickback','legpress','chestpress','pulldown','legcurl','shoulderpress','goblet','cablerow','pecdeck','legext','lateral','crunch','vpulldown','rdl','curl','pushdown']);
+const IMGS=new Set(['machcurl','machtri','hammercable','vpushdown','abductor','adductor','kickback','legpress','chestpress','pulldown','legcurl','shoulderpress','goblet','cablerow','pecdeck','legext','lateral','crunch','vpulldown','rdl','curl','pushdown']);
 for(const k in EX){EX[k].u=EX[k].u||'ק״ג'}
 const howHtml=(k,video)=>{const e=EX[k];return `${IMGS.has(k)?`<div class="pics"><figure><img src="/img/${k}-1.webp" alt="${e.he}, שלב 1" loading="lazy"><figcaption>שלב 1</figcaption></figure><figure><img src="/img/${k}-2.webp" alt="${e.he}, שלב 2" loading="lazy"><figcaption>שלב 2</figcaption></figure></div>`:''}${LOOK[k]?`<p class="look"><b>איך המכשיר נראה:</b> ${LOOK[k]}</p>`:''}<ul>${e.tips.map(x=>`<li>${x}</li>`).join('')}</ul>${video?`<a class="vid" href="${vid(e)}" target="_blank" rel="noopener">${ICO.play}סרטון הדגמה ביוטיוב</a>`:''}${IMGS.has(k)?'<p class="credit">איור: Everkinetic · CC BY-SA 4.0</p>':''}`};
 const PLAN={
- A:{name:'גוף מלא A',dow:0,ex:['legext','chestpress','pulldown','abductor','shoulderpress','plank']},
- B:{name:'גוף מלא B',dow:2,ex:['kickback','cablerow','pecdeck','adductor','lateral','crunch']},
+ A:{name:'גוף מלא A',dow:0,ex:['legext','chestpress','pulldown','abductor','shoulderpress','machcurl','machtri','plank']},
+ B:{name:'גוף מלא B',dow:2,ex:['kickback','cablerow','pecdeck','adductor','lateral','hammercable','vpushdown','crunch']},
  C:{name:'גוף מלא C',dow:4,ex:['legext','vpulldown','chestpress','rdl','curl','pushdown']}
 };
 const ROT={A:'B',B:'C',C:'A'};
@@ -559,6 +570,10 @@ function rWeights(){
  h+=heat();
  return h;
 }
+const OLD=new Set(['legpress','legcurl','goblet','abcrunch','machrow']);
+const ADDORDER=['machcurl','machtri','hammercable','vpushdown','curl','pushdown'];
+function addHtml(w){const have=new Set(w.ex.map(x=>x.id));const ks=[...ADDORDER,...Object.keys(EX).filter(k=>!ADDORDER.includes(k))].filter(k=>!have.has(k)&&!OLD.has(k));
+ return `<details class="addx" data-k="addx"${openTips.has('addx')?' open':''}><summary>+ הוסף תרגיל לאימון</summary><div class="chips">${ks.map(k=>`<button class="chip" data-act="addex" data-k="${k}">${EX[k].he}</button>`).join('')}</div></details>`}
 function rActive(w){
  const tot=w.ex.reduce((a,x)=>a+x.sets.length,0),dn=w.ex.reduce((a,x)=>a+x.sets.filter(s=>s.done).length,0),left=tot-dn;
  let h=`<section class="card act-head"><div class="act-top">${plateSvg(w.day,1)}<div><h2>${PLAN[w.day]?PLAN[w.day].name:esc(w.day)}</h2><span class="mute small">${fullDate(w.date)} · ${dn}/${tot} סטים</span></div><span class="sp"></span>${confirmBtn('cancel','בטל','לבטל?','ghost warn')}</div><div class="pbar"><i style="width:${(dn/tot*100).toFixed(1)}%"></i></div></section>
@@ -571,6 +586,7 @@ function rActive(w){
   <div class="stp"><button data-act="adjn" data-i="${i}" data-d="-1" aria-label="סט אחד פחות">−</button><span>סטים <b>${x.sets.length}</b></span><button data-act="adjn" data-i="${i}" data-d="1" aria-label="עוד סט">+</button></div>
   <div class="stp"><button data-act="adjr" data-i="${i}" data-d="-1" aria-label="פחות">−</button><span>${e.time?'שניות':'חזרות'} <b>${x.sets.find(s=>!s.done)?.r??x.tr}</b></span><button data-act="adjr" data-i="${i}" data-d="1" aria-label="יותר">+</button></div></div>
   <details class="tips" data-k="${key}"${openTips.has(key)?' open':''}><summary>איך עושים נכון ואיך המכשיר נראה</summary>${howHtml(x.id,false)}</details></article>`}).join('');
+ h+=addHtml(w);
  h+=`<div style="margin-top:6px">${left?confirmBtn('finish','סיים אימון',`לסיים? חסרים ${left} סטים`,'primary wide'):`<button class="btn primary wide" data-act="finish">סיים אימון</button>`}</div>`;
  return h;
 }
@@ -690,6 +706,7 @@ document.addEventListener('click',e=>{
   case 'adjw':editActive(w=>{const x=w.ex[+t.dataset.i],e=EX[x.id];x.w=Math.max(0,+(x.w+(+t.dataset.d)*e.inc).toFixed(1))});break;
   case 'adjr':editActive(w=>{const x=w.ex[+t.dataset.i],e=EX[x.id],st=e.time?5:1;x.sets.forEach(s=>{if(!s.done)s.r=Math.max(1,s.r+(+t.dataset.d)*st)})});break;
   case 'adjn':editActive(w=>{const x=w.ex[+t.dataset.i];if(+t.dataset.d>0){if(x.sets.length<6){const nx=x.sets.find(s=>!s.done);x.sets.push({r:nx?nx.r:x.tr,done:false})}}else if(x.sets.length>1&&!x.sets[x.sets.length-1].done)x.sets.pop()});break;
+  case 'addex':editActive(w=>{const tg=target(k,w.id);w.ex.push({id:k,w:tg.w,tr:tg.tr,sets:Array.from({length:tg.n},()=>({r:tg.tr,done:false}))})});toast(`נוסף: ${EX[k].he}`);break;
   case 'finish':finish();break;
   case 'rest-add':restEnd+=15000;tickRest();break;
   case 'rest-x':clearInterval(restI);restEl.hidden=true;break;
