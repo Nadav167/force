@@ -392,6 +392,7 @@ function kcalCalc(min,kmh,inc,kg){
  return Math.round(vo2*kg/1000*5*min);
 }
 function suggest(L){
+ L=L.filter(c=>!c.warm);
  if(!L.length)return{min:25,speed:5,inc:3,why:'התחלה רגועה: קצב הליכה נוח ושיפוע קל. בשלב הזה העיקר להגיע.'};
  const l=L[L.length-1];let min=Math.round(+l.min||25),speed=+l.speed||5,inc=+(l.inc??3),why;
  if(min<40){min=Math.min(40,min+3);why='עוד 3 דקות מהפעם הקודמת, באותו קצב ושיפוע.'}
@@ -480,7 +481,7 @@ function rCardio(){
   <div class="tile"><b>${fmt(best.kcal)}</b><span>שיא · ${dm(best.date)}</span></div>
   <div class="tile"><b>${streak}</b><span>שבועות ברצף</span></div></section>`;
  h+=heat();
- h+=`<section class="card"><div class="row-h"><h2>כל ההליכות</h2><span class="mute small">${L.length} הליכות</span></div><div class="list">${L.slice().reverse().slice(0,40).map(c=>`<button class="hrow" data-act="edit" data-id="${esc(c.id)}"><span class="d">${fullDate(c.date)}</span><span class="m">${num(c.min)} דק׳ · ${num(c.speed)} קמ״ש · שיפוע ${num(c.inc)}% · ${num(+(+c.dist||0).toFixed(2))} ק״מ${c.hr?` · דופק ${fmt(c.hr)}`:''}</span><span class="k">${fmt(c.kcal)}<small>${c.kcalSrc==='machine'?'מההליכון':'מחושב'}</small></span></button>`).join('')}</div></section>`;
+ h+=`<section class="card"><div class="row-h"><h2>כל ההליכות</h2><span class="mute small">${L.length} הליכות</span></div><div class="list">${L.slice().reverse().slice(0,40).map(c=>`<button class="hrow" data-act="edit" data-id="${esc(c.id)}"><span class="d">${fullDate(c.date)}${c.warm?' · חימום':''}</span><span class="m">${num(c.min)} דק׳ · ${num(c.speed)} קמ״ש · שיפוע ${num(c.inc)}% · ${num(+(+c.dist||0).toFixed(2))} ק״מ${c.hr?` · דופק ${fmt(c.hr)}`:''}</span><span class="k">${fmt(c.kcal)}<small>${c.kcalSrc==='machine'?'מההליכון':'מחושב'}</small></span></button>`).join('')}</div></section>`;
  return h;
 }
 function heat(){
@@ -593,9 +594,10 @@ let form=null;
 const stepper=(id,val,d,unit)=>`<div class="stp"><button type="button" data-act="fs" data-f="${id}" data-d="-${d}" aria-label="פחות">−</button><input id="${id}" inputmode="decimal" value="${esc(val)}"><button type="button" data-act="fs" data-f="${id}" data-d="${d}" aria-label="יותר">+</button></div>`;
 function logSheet(id){
  const c=id?src()[id]:null,sg=suggest(cardio());
- form={id,src:c?c.kcalSrc||'auto':'auto',distTouched:!!c};
+ form={id,src:c?c.kcalSrc||'auto':'auto',distTouched:!!c,warm:!!(c&&c.warm)};
  const v=c||{date:today(),min:sg.min,speed:sg.speed,inc:sg.inc,dist:+(sg.speed*sg.min/60).toFixed(2)};
  openSheet(`<h2>${id?'עריכת הליכה':'הליכה חדשה'}</h2><form id="lf" class="fgrid">
+ <div class="fld full"><label>סוג</label><div class="seg"><button type="button" data-act="ktype" data-k="walk" aria-pressed="${!form.warm}">הליכה</button><button type="button" data-act="ktype" data-k="warm" aria-pressed="${form.warm}">חימום לפני משקולות</button></div></div>
  <div class="fld"><label for="f_date">תאריך</label><input type="date" id="f_date" value="${esc(v.date)}"></div>
  <div class="fld"><label for="f_min">משך (דקות)</label>${stepper('f_min',num(v.min),1)}</div>
  <div class="fld"><label for="f_speed">מהירות ממוצעת (קמ״ש)</label>${stepper('f_speed',num(v.speed),0.1)}</div>
@@ -690,6 +692,7 @@ document.addEventListener('click',e=>{
   case 'rest-add':restEnd+=15000;tickRest();break;
   case 'rest-x':clearInterval(restI);restEl.hidden=true;break;
   case 'fs':{const el=document.getElementById(t.dataset.f);const v=(parseFloat(String(el.value).replace(',','.'))||0)+(+t.dataset.d);el.value=num(Math.max(0,+v.toFixed(2)));el.dispatchEvent(new Event('input',{bubbles:true}));break}
+  case 'ktype':form.warm=k==='warm';sc.querySelectorAll('[data-act=ktype]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===k)));break;
   case 'ksrc':form.src=k;sc.querySelectorAll('[data-act=ksrc]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===k)));kbox();break;
   case 'savec':saveCardio();break;
   case 'saves':{const w=fv('s_w'),g=fv('s_g');if(!(w>25&&w<300)){toast('משקל לא תקין');return}put('settings',{...(docs.settings||{}),weight:w,goal:g>0?Math.round(g):1500});closeSheet();toast('נשמר');break}
@@ -710,7 +713,7 @@ function saveCardio(){
  const est=kcalCalc(min,speed,inc,S.weight);let kcal=est;
  if(form.src==='machine'){const m=fv('f_kcal');if(!(m>0)){toast('הזן את הקלוריות מההליכון');return}kcal=Math.round(m)}
  const old=form.id?src()[form.id]:null,id=form.id||'c_'+uid36();
- put(id,{kind:'cardio',date,min,speed,inc,dist:dist>0?+dist.toFixed(2):+(speed*min/60).toFixed(2),kcal,kcalSrc:form.src,hr:hr>0?Math.round(hr):null,note:$('#f_note').value.trim().slice(0,200),ts:old&&old.ts||Date.now()});
+ put(id,{kind:'cardio',date,min,speed,inc,dist:dist>0?+dist.toFixed(2):+(speed*min/60).toFixed(2),kcal,kcalSrc:form.src,warm:!!form.warm,hr:hr>0?Math.round(hr):null,note:$('#f_note').value.trim().slice(0,200),ts:old&&old.ts||Date.now()});
  closeSheet();toast(form.id?'עודכן':`נרשם: ${fmt(kcal)} קק״ל`);
 }
 sc.addEventListener('input',e=>{
