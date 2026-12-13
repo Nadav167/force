@@ -168,6 +168,16 @@ details.tips ul{margin:4px 0 8px;padding-inline-start:18px;font-size:14px;color:
 .pics figcaption{font-size:12px;color:var(--mute);margin-top:4px}
 .look{font-size:14px;color:#c9ccd3;margin:0 0 6px}.look b{color:var(--ink);font-weight:600}
 .credit{font-size:11px;color:var(--dim);margin:8px 0 0}
+.hold{position:fixed;inset:0;z-index:70;background:rgba(5,6,8,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:grid;place-items:center;padding:24px}
+.hold[hidden]{display:none}
+.hc{width:min(360px,100%);text-align:center;background:var(--p1);border:1px solid var(--line);border-radius:28px;padding:26px 22px}
+.hc small{display:block;font-size:17px;color:var(--mute)}
+.hc b{display:block;font-size:clamp(96px,32vw,140px);font-weight:800;line-height:1;margin:10px 0 16px;color:var(--a2);font-variant-numeric:tabular-nums}
+.hc.go b{color:#fff}
+.hbar{height:10px;border-radius:99px;background:var(--p3);overflow:hidden;margin-bottom:18px}
+.hbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--a2),var(--a));border-radius:99px}
+.hc .btn{width:100%}
+.btn.timer{flex:1 1 100%}
 .addx{background:var(--p1);border:1px dashed var(--line);border-radius:var(--r);padding:6px 16px 10px;margin-bottom:12px}
 .addx summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--a2);list-style:none}
 .addx summary::-webkit-details-marker{display:none}
@@ -248,6 +258,7 @@ details.tips ul{margin:4px 0 8px;padding-inline-start:18px;font-size:14px;color:
 </nav></div>
 <div class="sheet" id="sheet" hidden><div class="sc" id="sc" role="dialog" aria-modal="true"></div></div>
 <div class="rest" id="rest" hidden></div>
+<div class="hold" id="hold" hidden><div class="hc"><small id="hlab"></small><b id="hnum"></b><div class="hbar"><i id="hbar"></i></div><button class="btn" data-act="hold-x" id="hbtn">ביטול</button></div></div>
 
 <script>
 {
@@ -582,7 +593,7 @@ function rActive(w){
   return `<article class="ex${all?' done':''}"><div class="ex-h"><span class="n">${all?'✓':i+1}</span><div><h3>${e.he}</h3><span class="tag">${e.t}</span></div><a class="vid" href="${vid(e)}" target="_blank" rel="noopener" aria-label="סרטון הדגמה: ${e.he}">${ICO.play}סרטון</a></div>
   <p class="target">היעד היום: <b>${tgtText(x.id,{n:x.sets.length,tr:x.tr,w:x.w})}</b></p>
   <div class="sets">${x.sets.map((s,j)=>`<button class="set${s.done?' on':''}" data-act="set" data-i="${i}" data-j="${j}" aria-pressed="${s.done}"><small>סט ${j+1}</small><b>${s.r}</b></button>`).join('')}</div>
-  <div class="adj">${e.time||e.bw?'':`<div class="stp"><button data-act="adjw" data-i="${i}" data-d="-1" aria-label="פחות משקל">−</button><span>משקל <b>${num(x.w)}</b> ${e.u}</span><button data-act="adjw" data-i="${i}" data-d="1" aria-label="יותר משקל">+</button></div>`}
+  <div class="adj">${e.time&&!all?`<button class="btn primary timer" data-act="hold" data-i="${i}">▶ טיימר ${x.sets.find(s=>!s.done)?.r??x.tr} שניות</button>`:''}${e.time||e.bw?'':`<div class="stp"><button data-act="adjw" data-i="${i}" data-d="-1" aria-label="פחות משקל">−</button><span>משקל <b>${num(x.w)}</b> ${e.u}</span><button data-act="adjw" data-i="${i}" data-d="1" aria-label="יותר משקל">+</button></div>`}
   <div class="stp"><button data-act="adjn" data-i="${i}" data-d="-1" aria-label="סט אחד פחות">−</button><span>סטים <b>${x.sets.length}</b></span><button data-act="adjn" data-i="${i}" data-d="1" aria-label="עוד סט">+</button></div>
   <div class="stp"><button data-act="adjr" data-i="${i}" data-d="-1" aria-label="פחות">−</button><span>${e.time?'שניות':'חזרות'} <b>${x.sets.find(s=>!s.done)?.r??x.tr}</b></span><button data-act="adjr" data-i="${i}" data-d="1" aria-label="יותר">+</button></div></div>
   <details class="tips" data-k="${key}"${openTips.has(key)?' open':''}><summary>איך עושים נכון ואיך המכשיר נראה</summary>${howHtml(x.id,false)}</details></article>`}).join('');
@@ -667,6 +678,36 @@ function tickRest(){
  restEl.hidden=false;restEl.innerHTML=`<span style="padding-inline-start:8px">מנוחה</span><b>${Math.floor(left/60)}:${pad(left%60)}</b><button data-act="rest-add">+15</button><button data-act="rest-x" aria-label="סגור טיימר">✕</button>`;
 }
 const active=()=>workouts().find(w=>w.status==='active');
+let hold=null,holdI=null,actx=null;
+function beep(f,d){try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;o.connect(g);g.connect(actx.destination);g.gain.setValueAtTime(.3,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+d);o.start();o.stop(actx.currentTime+d)}catch(e){}}
+function startHold(i){
+ const a=active();if(!a)return;const x=a.ex[i],s=x.sets.find(z=>!z.done);if(!s)return;
+ clearInterval(restI);restEl.hidden=true;beep(660,.05);
+ hold={i,secs:s.r,name:EX[x.id].he,phase:'ready',end:Date.now()+3000,last:-1};
+ try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(l=>{if(hold)hold.lock=l;else l.release()}).catch(()=>{})}catch(e){}
+ clearInterval(holdI);holdI=setInterval(tickHold,100);tickHold();
+}
+function tickHold(){
+ if(!hold)return;const left=(hold.end-Date.now())/1000,el=$('#hold');el.hidden=false;
+ if(hold.phase==='ready'){
+  if(left<=0){hold.phase='hold';hold.start=Date.now();hold.end=Date.now()+hold.secs*1000;hold.last=-1;beep(990,.35);try{navigator.vibrate&&navigator.vibrate(150)}catch(e){}return tickHold()}
+  const n=Math.ceil(left);if(n!==hold.last){hold.last=n;beep(520,.08)}
+  $('#hlab').textContent='מתכוננים · '+hold.name;$('#hnum').textContent=n;$('#hbar').style.width='0%';$('#hbtn').textContent='ביטול';el.querySelector('.hc').classList.remove('go');return;
+ }
+ if(left<=0){endHold(hold.secs);return}
+ $('#hlab').textContent=hold.name+' · החזק!';$('#hnum').textContent=Math.ceil(left);$('#hbar').style.width=((1-left/hold.secs)*100).toFixed(1)+'%';$('#hbtn').textContent='עצור ורשום';el.querySelector('.hc').classList.add('go');
+ const n=Math.ceil(left);if(n<=3&&n!==hold.last){hold.last=n;beep(700,.06)}
+}
+function endHold(secs){
+ const h=hold;clearInterval(holdI);hold=null;$('#hold').hidden=true;
+ try{h.lock&&h.lock.release()}catch(e){}
+ if(!secs)return;
+ beep(1100,.5);try{navigator.vibrate&&navigator.vibrate([250,120,250])}catch(e){}
+ let allDone=false;
+ editActive(w=>{const x=w.ex[h.i],s=x&&x.sets.find(z=>!z.done);if(!s)return;s.r=secs;s.done=true;allDone=w.ex.every(y=>y.sets.every(z=>z.done))});
+ toast(`נרשם: ${secs} שניות`);
+ if(!allDone)startRest(60);
+}
 function editActive(fn){const a=active();if(!a)return;const w=JSON.parse(JSON.stringify(src()[a.id]));fn(w);put(a.id,w,true)}
 function startWorkout(L){
  if(demo){toast('מצב דוגמה — צא ממנו כדי להתחיל אימון');return}
@@ -707,6 +748,8 @@ document.addEventListener('click',e=>{
   case 'adjr':editActive(w=>{const x=w.ex[+t.dataset.i],e=EX[x.id],st=e.time?5:1;x.sets.forEach(s=>{if(!s.done)s.r=Math.max(1,s.r+(+t.dataset.d)*st)})});break;
   case 'adjn':editActive(w=>{const x=w.ex[+t.dataset.i];if(+t.dataset.d>0){if(x.sets.length<6){const nx=x.sets.find(s=>!s.done);x.sets.push({r:nx?nx.r:x.tr,done:false})}}else if(x.sets.length>1&&!x.sets[x.sets.length-1].done)x.sets.pop()});break;
   case 'addex':editActive(w=>{const tg=target(k,w.id);w.ex.push({id:k,w:tg.w,tr:tg.tr,sets:Array.from({length:tg.n},()=>({r:tg.tr,done:false}))})});toast(`נוסף: ${EX[k].he}`);break;
+  case 'hold':startHold(+t.dataset.i);break;
+  case 'hold-x':if(hold&&hold.phase==='hold'){const el=Math.floor((Date.now()-hold.start)/1000);endHold(el>=1?el:0)}else endHold(0);break;
   case 'finish':finish();break;
   case 'rest-add':restEnd+=15000;tickRest();break;
   case 'rest-x':clearInterval(restI);restEl.hidden=true;break;
