@@ -178,6 +178,8 @@ details.tips ul{margin:4px 0 8px;padding-inline-start:18px;font-size:14px;color:
 .hbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--a2),var(--a));border-radius:99px}
 .hc .btn{width:100%}
 .btn.timer{flex:1 1 100%}
+.exfoot{display:flex;justify-content:flex-end;margin-top:4px}
+.btn.sm{min-height:40px;padding:0 14px;font-size:14px;font-weight:500}
 .addx{background:var(--p1);border:1px dashed var(--line);border-radius:var(--r);padding:6px 16px 10px;margin-bottom:12px}
 .addx summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--a2);list-style:none}
 .addx summary::-webkit-details-marker{display:none}
@@ -589,7 +591,7 @@ function addHtml(w){const have=new Set(w.ex.map(x=>x.id));const ks=[...ADDORDER,
  return `<details class="addx" data-k="addx"${openTips.has('addx')?' open':''}><summary>+ הוסף תרגיל לאימון</summary><div class="chips">${ks.map(k=>`<button class="chip" data-act="addex" data-k="${k}">${EX[k].he}</button>`).join('')}</div></details>`}
 function rActive(w){
  const tot=w.ex.reduce((a,x)=>a+x.sets.length,0),dn=w.ex.reduce((a,x)=>a+x.sets.filter(s=>s.done).length,0),left=tot-dn;
- let h=`<section class="card act-head"><div class="act-top">${plateSvg(w.day,1)}<div><h2>${PLAN[w.day]?PLAN[w.day].name:esc(w.day)}</h2><span class="mute small">${fullDate(w.date)} · ${dn}/${tot} סטים</span></div><span class="sp"></span>${confirmBtn('cancel','בטל','לבטל?','ghost warn')}</div><div class="pbar"><i style="width:${(dn/tot*100).toFixed(1)}%"></i></div></section>
+ let h=`<section class="card act-head"><div class="act-top">${plateSvg(w.day,1)}<div><h2>${PLAN[w.day]?PLAN[w.day].name:esc(w.day)}</h2><span class="mute small">${fullDate(w.date)} · ${dn}/${tot} סטים</span></div><span class="sp"></span>${confirmBtn('cancel','בטל','לבטל?','ghost warn')}</div><div class="pbar"><i style="width:${(dn/(tot||1)*100).toFixed(1)}%"></i></div></section>
  <p class="warm">לפני שמתחילים: 5 דקות הליכה מהירה בהליכון לחימום.</p>`;
  h+=w.ex.map((x,i)=>{const e=EX[x.id];if(!e)return'';const all=x.sets.every(s=>s.done),key='a-'+x.id+i;
   return `<article class="ex${all?' done':''}"><div class="ex-h"><span class="n">${all?'✓':i+1}</span><div><h3>${e.he}</h3><span class="tag">${e.t}</span></div><a class="vid" href="${vid(e)}" target="_blank" rel="noopener" aria-label="סרטון הדגמה: ${e.he}">${ICO.play}סרטון</a></div>
@@ -598,7 +600,7 @@ function rActive(w){
   <div class="adj">${e.time&&!all?`<button class="btn primary timer" data-act="hold" data-i="${i}">▶ טיימר ${x.sets.find(s=>!s.done)?.r??x.tr} שניות</button>`:''}${e.time||e.bw?'':`<div class="stp"><button data-act="adjw" data-i="${i}" data-d="-1" aria-label="פחות משקל">−</button><span>משקל <b>${num(x.w)}</b> ${e.u}</span><button data-act="adjw" data-i="${i}" data-d="1" aria-label="יותר משקל">+</button></div>`}
   <div class="stp"><button data-act="adjn" data-i="${i}" data-d="-1" aria-label="סט אחד פחות">−</button><span>סטים <b>${x.sets.length}</b></span><button data-act="adjn" data-i="${i}" data-d="1" aria-label="עוד סט">+</button></div>
   <div class="stp"><button data-act="adjr" data-i="${i}" data-d="-1" aria-label="פחות">−</button><span>${e.time?'שניות':'חזרות'} <b>${x.sets.find(s=>!s.done)?.r??x.tr}</b></span><button data-act="adjr" data-i="${i}" data-d="1" aria-label="יותר">+</button></div></div>
-  <details class="tips" data-k="${key}"${openTips.has(key)?' open':''}><summary>איך עושים נכון ואיך המכשיר נראה</summary>${howHtml(x.id,false)}</details></article>`}).join('');
+  <details class="tips" data-k="${key}"${openTips.has(key)?' open':''}><summary>איך עושים נכון ואיך המכשיר נראה</summary>${howHtml(x.id,false)}</details><div class="exfoot">${confirmBtn('rmex:'+i+':'+x.id,'הסר מהאימון','להסיר? לחץ שוב','ghost warn sm')}</div></article>`}).join('');
  h+=addHtml(w);
  h+=`<div style="margin-top:6px">${left?confirmBtn('finish','סיים אימון',`לסיים? חסרים ${left} סטים`,'primary wide'):`<button class="btn primary wide" data-act="finish">סיים אימון</button>`}</div>`;
  return h;
@@ -767,6 +769,7 @@ document.addEventListener('click',e=>{
 function doConfirm(k){
  if(k==='cancel'){const a=active();if(a)del(a.id);clearInterval(restI);restEl.hidden=true;toast('האימון בוטל')}
  else if(k==='finish')finish();
+ else if(k.startsWith('rmex:')){const[,i,id]=k.split(':'),a=active();if(!a)return;if(a.ex.length<=1){toast('זה התרגיל האחרון. אפשר לבטל את האימון במקום');return}editActive(w=>{if(w.ex[+i]&&w.ex[+i].id===id)w.ex.splice(+i,1)});toast(`הוסר: ${EX[id]?EX[id].he:''}`)}
  else if(k.startsWith('delc:')){del(k.slice(5));closeSheet();toast('ההליכה נמחקה')}
 }
 function finish(){editActive(w=>{w.status='done';w.endedAt=Date.now()});clearInterval(restI);restEl.hidden=true;toast('אימון הושלם. כל הכבוד!');scrollTo({top:0})}
