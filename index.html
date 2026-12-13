@@ -304,7 +304,8 @@ const EX={
  machtri:{he:'יד אחורית במכונה',en:'seated triceps extension machine',t:'מכונה',rmin:10,rmax:12,start:15,inc:2.5,tips:['מרפקים על הכרית ובקו עם ציר המכונה','ליישר את הידיים עד הסוף ולסחוט','לחזור לאט עד 90° בערך']},
  hammercable:{he:'כפיפת פטישים בחבל',en:'cable rope hammer curl',t:'כבל',rmin:10,rmax:12,start:10,inc:2.5,tips:['חבל בגלגלת התחתונה, אגודלים כלפי מעלה','מרפקים צמודים לגוף ולא זזים','לעלות עד הכתפיים ולרדת לאט']},
  vpushdown:{he:'פשיטת מרפקים בידית V',en:'v bar triceps pushdown',t:'כבל',rmin:10,rmax:12,start:12.5,inc:2.5,tips:['ידית V (משולש) בגלגלת העליונה','מרפקים צמודים לצדי הגוף כל הזמן','ליישר עד הסוף ולחזור לאט עד 90°']},
- curl:{he:'כפיפת מרפקים בכבל',en:'cable bicep curl',t:'כבל',rmin:10,rmax:12,start:10,inc:2.5,tips:['מרפקים צמודים לגוף ולא זזים','לכופף עד הסוף ולסחוט','לחזור לאט עד יישור כמעט מלא']},
+ barpushdown:{he:'פשיטת מרפקים במוט בכבל',en:'straight bar cable triceps pushdown',t:'כבל',rmin:10,rmax:12,start:12.5,inc:2.5,tips:['מוט קצר בגלגלת העליונה, אחיזה מלמעלה ברוחב הכתפיים','מרפקים צמודים לצדי הגוף ולא זזים','לדחוף עד יישור מלא ולחזור לאט עד 90°']},
+ curl:{he:'כפיפת מרפקים במוט בכבל',en:'cable bicep curl',t:'כבל',rmin:10,rmax:12,start:10,inc:2.5,tips:['מרפקים צמודים לגוף ולא זזים','לכופף עד הסוף ולסחוט','לחזור לאט עד יישור כמעט מלא']},
  pushdown:{he:'פשיטת מרפקים בכבל',en:'tricep rope pushdown',t:'כבל',rmin:10,rmax:12,start:10,inc:2.5,tips:['מרפקים צמודים לצדי הגוף','ליישר את הידיים עד הסוף ולפתוח את החבל','לחזור עד 90° בלי שהמרפקים יעלו']}
 };
 const LOOK={
@@ -329,16 +330,17 @@ const LOOK={
  machtri:'מושב עם כרית למרפקים וידיות שדוחפים כלפי מטה וקדימה. כתוב עליה Triceps Extension או Triceps Press.',
  hammercable:'עמוד כבלים: הגלגלת למטה ומחברים חבל (Rope).',
  vpushdown:'עמוד כבלים: הגלגלת למעלה ומחברים ידית משולש (V-bar).',
+ barpushdown:'עמוד כבלים: הגלגלת למעלה ומחברים מוט קצר ישר.',
  curl:'עמוד כבלים: מורידים את הגלגלת למטה ומחברים מוט קצר.',
  pushdown:'עמוד כבלים: מעלים את הגלגלת למעלה ומחברים חבל (Rope).'
 };
-const IMGS=new Set(['machcurl','machtri','hammercable','vpushdown','abductor','adductor','kickback','legpress','chestpress','pulldown','legcurl','shoulderpress','goblet','cablerow','pecdeck','legext','lateral','crunch','vpulldown','rdl','curl','pushdown']);
+const IMGS=new Set(['barpushdown','machcurl','machtri','hammercable','vpushdown','abductor','adductor','kickback','legpress','chestpress','pulldown','legcurl','shoulderpress','goblet','cablerow','pecdeck','legext','lateral','crunch','vpulldown','rdl','curl','pushdown']);
 for(const k in EX){EX[k].u=EX[k].u||'ק״ג'}
 const howHtml=(k,video)=>{const e=EX[k];return `${IMGS.has(k)?`<div class="pics"><figure><img src="/img/${k}-1.webp" alt="${e.he}, שלב 1" loading="lazy"><figcaption>שלב 1</figcaption></figure><figure><img src="/img/${k}-2.webp" alt="${e.he}, שלב 2" loading="lazy"><figcaption>שלב 2</figcaption></figure></div>`:''}${LOOK[k]?`<p class="look"><b>איך המכשיר נראה:</b> ${LOOK[k]}</p>`:''}<ul>${e.tips.map(x=>`<li>${x}</li>`).join('')}</ul>${video?`<a class="vid" href="${vid(e)}" target="_blank" rel="noopener">${ICO.play}סרטון הדגמה ביוטיוב</a>`:''}${IMGS.has(k)?'<p class="credit">איור: Everkinetic · CC BY-SA 4.0</p>':''}`};
 const PLAN={
- A:{name:'גוף מלא A',dow:0,ex:['legext','chestpress','pulldown','abductor','shoulderpress','machcurl','machtri','plank']},
- B:{name:'גוף מלא B',dow:2,ex:['kickback','cablerow','pecdeck','adductor','lateral','hammercable','vpushdown','crunch']},
- C:{name:'גוף מלא C',dow:4,ex:['legext','vpulldown','chestpress','rdl','curl','pushdown']}
+ A:{name:'גוף מלא A',dow:0,ex:['legext','chestpress','pulldown','abductor','shoulderpress','curl','barpushdown','plank']},
+ B:{name:'גוף מלא B',dow:2,ex:['kickback','cablerow','pecdeck','adductor','lateral','curl','barpushdown','crunch']},
+ C:{name:'גוף מלא C',dow:4,ex:['legext','vpulldown','chestpress','rdl','curl','barpushdown']}
 };
 const ROT={A:'B',B:'C',C:'A'};
 const DOW2L={0:'A',2:'B',4:'C'};
@@ -582,7 +584,7 @@ function rWeights(){
  return h;
 }
 const OLD=new Set(['legpress','legcurl','goblet','abcrunch','machrow']);
-const ADDORDER=['machcurl','machtri','hammercable','vpushdown','curl','pushdown'];
+const ADDORDER=['curl','barpushdown','pushdown','hammercable','vpushdown','machcurl','machtri'];
 function addHtml(w){const have=new Set(w.ex.map(x=>x.id));const ks=[...ADDORDER,...Object.keys(EX).filter(k=>!ADDORDER.includes(k))].filter(k=>!have.has(k)&&!OLD.has(k));
  return `<details class="addx" data-k="addx"${openTips.has('addx')?' open':''}><summary>+ הוסף תרגיל לאימון</summary><div class="chips">${ks.map(k=>`<button class="chip" data-act="addex" data-k="${k}">${EX[k].he}</button>`).join('')}</div></details>`}
 function rActive(w){
