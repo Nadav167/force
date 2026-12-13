@@ -162,6 +162,12 @@ details.tips summary::-webkit-details-marker{display:none}
 details.tips summary::before{content:"+";display:inline-grid;place-items:center;width:18px;height:18px;border-radius:6px;background:var(--p3);font-size:13px}
 details.tips[open] summary::before{content:"−"}
 details.tips ul{margin:4px 0 8px;padding-inline-start:18px;font-size:14px;color:#c9ccd3}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 10px;background:radial-gradient(120% 120% at 50% 0%,#20242c,#15171c);border:1px solid var(--line);border-radius:16px;padding:12px 10px 6px}
+.pics figure{margin:0;text-align:center}
+.pics img{display:block;width:100%;height:170px;object-fit:contain}
+.pics figcaption{font-size:12px;color:var(--mute);margin-top:4px}
+.look{font-size:14px;color:#c9ccd3;margin:0 0 6px}.look b{color:var(--ink);font-weight:600}
+.credit{font-size:11px;color:var(--dim);margin:8px 0 0}
 .vid{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:12px;background:#2a1a1a;color:#ffb3a3;font-size:14px;font-weight:600;text-decoration:none;border:1px solid #3d2422}
 .vid svg{width:16px;height:16px}
 .how{font-size:14px;color:#c9ccd3}
@@ -275,14 +281,36 @@ const EX={
  abcrunch:{he:'כפיפות בטן במכונה',en:'ab crunch machine',t:'מכונה',rmin:12,rmax:15,start:10,inc:5,tips:['לכופף את הגב העליון, לא למשוך עם הידיים','לנשוף בכיווץ','לחזור לאט ולא לתת למשקל לנחות']},
  machrow:{he:'חתירה במכונה',en:'chest supported machine row',t:'מכונה',rmin:10,rmax:12,start:20,inc:5,tips:['חזה צמוד לכרית','למשוך את המרפקים לאחור לאורך הגוף','לקרב שכמות ולהחזיק שנייה']},
  rdl:{he:'דדליפט רומני עם משקולות יד',en:'dumbbell romanian deadlift',t:'משקולות יד',u:'ק״ג ליד',rmin:10,rmax:12,start:6,inc:2,tips:['גב ישר לכל אורך התנועה','לדחוף את האגן אחורה, ברכיים מעט כפופות','לרדת עד אמצע השוק ולהרגיש מתיחה מאחורי הירך']},
+ crunch:{he:'כפיפות בטן',en:'crunches legs on bench',t:'מזרן',rmin:12,rmax:20,start:0,inc:0,bw:true,tips:['רגליים על ספסל, ברכיים ב־90°','ידיים ליד הרקות, בלי למשוך את הראש','להרים רק את הגב העליון ולנשוף בכיווץ']},
+ vpulldown:{he:'פולי עליון באחיזה צרה',en:'close grip v bar lat pulldown',t:'כבל',rmin:10,rmax:12,start:20,inc:5,tips:['להחליף את המוט לידית V (משולש) — יש בדרך כלל ליד המכונה','למשוך את הידית לעליון החזה, מרפקים צמודים לגוף','להישען אחורה מעט ולא להתנדנד']},
  curl:{he:'כפיפת מרפקים בכבל',en:'cable bicep curl',t:'כבל',rmin:10,rmax:12,start:10,inc:2.5,tips:['מרפקים צמודים לגוף ולא זזים','לכופף עד הסוף ולסחוט','לחזור לאט עד יישור כמעט מלא']},
  pushdown:{he:'פשיטת מרפקים בכבל',en:'tricep rope pushdown',t:'כבל',rmin:10,rmax:12,start:10,inc:2.5,tips:['מרפקים צמודים לצדי הגוף','ליישר את הידיים עד הסוף ולפתוח את החבל','לחזור עד 90° בלי שהמרפקים יעלו']}
 };
+const LOOK={
+ legpress:'מכונה גדולה שיושבים בה כמעט בשכיבה, עם פלטה רחבה לכפות הרגליים שעולה באלכסון. לפעמים מעמיסים עליה דיסקיות בצדדים.',
+ chestpress:'מושב זקוף עם משענת גב ושתי ידיות בגובה החזה שדוחפים קדימה. בדרך כלל כתוב עליה Chest Press.',
+ pulldown:'מושב עם כריות מעל הירכיים, ומוט ארוך תלוי בכבל מלמעלה. כתוב עליה בדרך כלל Lat Pulldown.',
+ legcurl:'מושב עם כרית שננעלת מעל הירכיים וגליל שמונח מאחורי העקבים. כתוב עליה Seated Leg Curl.',
+ shoulderpress:'מושב זקוף עם ידיות בגובה הכתפיים שדוחפים כלפי מעלה. כתוב עליה Shoulder Press.',
+ plank:'בלי מכשיר: מזרן באזור המתיחות.',
+ goblet:'משקולת יד אחת מהמתלה של המשקולות. בתמונה מחזיקים אותה נמוך; בסקוואט גביע מחזיקים אותה צמוד לחזה בשתי ידיים.',
+ cablerow:'ספסל נמוך מול עמוד כבלים עם משענת לרגליים וידית משולש. כתוב עליה בדרך כלל Seated Row.',
+ pecdeck:'מושב זקוף עם שתי זרועות רחבות מהצדדים שמקרבים מול החזה. כתוב עליה Pec Deck או Butterfly.',
+ legext:'מושב עם גליל שמונח מלפנים על הקרסוליים ומיישרים אותו למעלה. כתוב עליה Leg Extension.',
+ lateral:'זוג משקולות יד קלות מהמתלה.',
+ crunch:'מזרן, וספסל להניח עליו את הרגליים.',
+ vpulldown:'אותה מכונה של הפולי העליון, רק עם ידית משולש (V) במקום המוט הארוך.',
+ rdl:'זוג משקולות יד מהמתלה.',
+ curl:'עמוד כבלים: מורידים את הגלגלת למטה ומחברים מוט קצר.',
+ pushdown:'עמוד כבלים: מעלים את הגלגלת למעלה ומחברים חבל (Rope).'
+};
+const IMGS=new Set(['legpress','chestpress','pulldown','legcurl','shoulderpress','goblet','cablerow','pecdeck','legext','lateral','crunch','vpulldown','rdl','curl','pushdown']);
 for(const k in EX){EX[k].u=EX[k].u||'ק״ג'}
+const howHtml=(k,video)=>{const e=EX[k];return `${IMGS.has(k)?`<div class="pics"><figure><img src="/img/${k}-1.webp" alt="${e.he}, שלב 1" loading="lazy"><figcaption>שלב 1</figcaption></figure><figure><img src="/img/${k}-2.webp" alt="${e.he}, שלב 2" loading="lazy"><figcaption>שלב 2</figcaption></figure></div>`:''}${LOOK[k]?`<p class="look"><b>איך המכשיר נראה:</b> ${LOOK[k]}</p>`:''}<ul>${e.tips.map(x=>`<li>${x}</li>`).join('')}</ul>${video?`<a class="vid" href="${vid(e)}" target="_blank" rel="noopener">${ICO.play}סרטון הדגמה ביוטיוב</a>`:''}${IMGS.has(k)?'<p class="credit">איור: Everkinetic · CC BY-SA 4.0</p>':''}`};
 const PLAN={
  A:{name:'גוף מלא A',dow:0,ex:['legpress','chestpress','pulldown','legcurl','shoulderpress','plank']},
- B:{name:'גוף מלא B',dow:2,ex:['goblet','cablerow','pecdeck','legext','lateral','abcrunch']},
- C:{name:'גוף מלא C',dow:4,ex:['legpress','machrow','chestpress','rdl','curl','pushdown']}
+ B:{name:'גוף מלא B',dow:2,ex:['goblet','cablerow','pecdeck','legext','lateral','crunch']},
+ C:{name:'גוף מלא C',dow:4,ex:['legpress','vpulldown','chestpress','rdl','curl','pushdown']}
 };
 const ROT={A:'B',B:'C',C:'A'};
 const DOW2L={0:'A',2:'B',4:'C'};
@@ -375,13 +403,14 @@ function target(k,exclude){
  const ok=x=>x.sets.length&&x.sets.every(s=>s.done)&&Math.min(...x.sets.map(s=>s.r))>=x.tr;
  const last=hist[hist.length-1],dn=last.sets.filter(s=>s.done),all=dn.length&&dn.length===last.sets.length,mr=dn.length?Math.min(...dn.map(s=>s.r)):0;
  if(e.time)return{w:0,tr:all&&mr>=last.tr?Math.min(e.rmax,last.tr+5):last.tr,n};
+ if(e.bw)return{w:0,tr:all&&mr>=last.tr?Math.min(e.rmax,mr+1):last.tr,n};
  if(all&&mr>=e.rmax)return{w:+(last.w+e.inc).toFixed(1),tr:e.rmin,n};
  if(all&&mr>=last.tr)return{w:last.w,tr:Math.min(e.rmax,mr+1),n};
  const prev=hist[hist.length-2];
  if(prev&&!ok(prev)&&prev.w===last.w)return{w:Math.max(e.inc,Math.round(last.w*0.9/e.inc)*e.inc),tr:e.rmin,n};
  return{w:last.w,tr:last.tr,n};
 }
-const tgtText=(k,t)=>EX[k].time?`${t.n} × ${t.tr} שנ׳`:`${t.n} × ${t.tr} · ${num(t.w)} ${EX[k].u}`;
+const tgtText=(k,t)=>EX[k].time?`${t.n} × ${t.tr} שנ׳`:EX[k].bw?`${t.n} × ${t.tr} חזרות`:`${t.n} × ${t.tr} · ${num(t.w)} ${EX[k].u}`;
 function nextLetter(){
  const done=workouts().filter(w=>w.status==='done'),dow=new Date().getDay();
  if(DOW2L[dow]&&!done.some(w=>w.date===today()))return DOW2L[dow];
@@ -501,7 +530,7 @@ function rWeights(){
  const pd=progDay||nl;
  h+=`<section class="card"><div class="row-h"><h2>התוכנית</h2><div class="chips">${['A','B','C'].map(x=>`<button class="chip" data-act="pday" data-k="${x}" aria-pressed="${pd===x}">${x} · ${DN[PLAN[x].dow]}</button>`).join('')}</div></div>
  ${PLAN[pd].ex.map((k,i)=>{const e=EX[k],t=target(k),key='p-'+pd+k;return `<div class="prog-row"><span class="n">${i+1}</span><div><h3>${e.he}</h3><span class="tag">${e.t}</span></div><span class="tgt">${tgtText(k,t)}</span>
- <details class="tips" data-k="${key}"${openTips.has(key)?' open':''}><summary>איך עושים נכון</summary><ul>${e.tips.map(x=>`<li>${x}</li>`).join('')}</ul><a class="vid" href="${vid(e)}" target="_blank" rel="noopener">${ICO.play}סרטון הדגמה ביוטיוב</a></details></div>`}).join('')}
+ <details class="tips" data-k="${key}"${openTips.has(key)?' open':''}><summary>איך עושים נכון</summary>${howHtml(k,true)}</details></div>`}).join('')}
  <details class="how"><summary>איך התוכנית עובדת</summary><ul>
  <li>שלושה אימוני גוף מלא בשבוע: A בראשון, B בשלישי, C בחמישי. אם פספסת יום, האפליקציה פשוט ממשיכה לאימון הבא בסבב.</li>
  <li>בארבעת האימונים הראשונים עושים 2 סטים לכל תרגיל כדי ללמוד את התנועה, ואחר כך 3.</li>
@@ -513,12 +542,12 @@ function rWeights(){
  if(!exSel||!withH.includes(exSel))exSel=withH[0];
  h+=`<section class="card"><div class="row-h"><h2>התקדמות בתרגיל</h2></div><div class="chips" style="margin-bottom:10px">${withH.map(k=>`<button class="chip" data-act="exsel" data-k="${k}" aria-pressed="${exSel===k}">${EX[k].he}</button>`).join('')}</div>
  <p class="readout" id="row">גע בגרף כדי לראות ערך</p><div class="fig"><svg id="lw"></svg></div></section>`;
- const vol=done.reduce((s,w)=>s+(w.ex||[]).reduce((a,x)=>a+(EX[x.id]&&EX[x.id].time?0:x.sets.filter(z=>z.done).reduce((b,z)=>b+z.r*x.w,0)),0),0);
+ const vol=done.reduce((s,w)=>s+(w.ex||[]).reduce((a,x)=>a+(EX[x.id]&&(EX[x.id].time||EX[x.id].bw)?0:x.sets.filter(z=>z.done).reduce((b,z)=>b+z.r*x.w,0)),0),0);
  const setsN=done.reduce((s,w)=>s+(w.ex||[]).reduce((a,x)=>a+x.sets.filter(z=>z.done).length,0),0);
  const m0=ymd(new Date()).slice(0,7);
  h+=`<section class="tiles t4"><div class="tile"><b>${done.length}</b><span>אימונים</span></div><div class="tile"><b>${done.filter(w=>w.date.slice(0,7)===m0).length}</b><span>החודש</span></div><div class="tile"><b>${num(+(vol/1000).toFixed(1))}</b><span>טון הורמו</span></div><div class="tile"><b>${setsN}</b><span>סטים</span></div></section>`;
  h+=`<section class="card"><div class="row-h"><h2>היסטוריית אימונים</h2><span class="mute small">${done.length} אימונים</span></div><div class="list">${done.slice().reverse().slice(0,12).map(w=>{const tot=(w.ex||[]).reduce((a,x)=>a+x.sets.length,0),dn=(w.ex||[]).reduce((a,x)=>a+x.sets.filter(z=>z.done).length,0);
-  return `<div class="hrow"><span class="d">${fullDate(w.date)} · ${esc(w.day)}</span><span class="m">${(()=>{const xs=(w.ex||[]).filter(x=>EX[x.id]&&!EX[x.id].time);return xs.slice(0,3).map(x=>`${EX[x.id].he} ${num(x.w)}`).join(' · ')+(xs.length>3?` · ועוד ${xs.length-3}`:'')})()}</span><span class="k">${dn}/${tot}<small>סטים</small></span></div>`}).join('')}</div></section>`;
+  return `<div class="hrow"><span class="d">${fullDate(w.date)} · ${esc(w.day)}</span><span class="m">${(()=>{const xs=(w.ex||[]).filter(x=>EX[x.id]&&!EX[x.id].time&&!EX[x.id].bw);return xs.slice(0,3).map(x=>`${EX[x.id].he} ${num(x.w)}`).join(' · ')+(xs.length>3?` · ועוד ${xs.length-3}`:'')})()}</span><span class="k">${dn}/${tot}<small>סטים</small></span></div>`}).join('')}</div></section>`;
  h+=heat();
  return h;
 }
@@ -530,9 +559,9 @@ function rActive(w){
   return `<article class="ex${all?' done':''}"><div class="ex-h"><span class="n">${all?'✓':i+1}</span><div><h3>${e.he}</h3><span class="tag">${e.t}</span></div><a class="vid" href="${vid(e)}" target="_blank" rel="noopener" aria-label="סרטון הדגמה: ${e.he}">${ICO.play}סרטון</a></div>
   <p class="target">היעד היום: <b>${tgtText(x.id,{n:x.sets.length,tr:x.tr,w:x.w})}</b></p>
   <div class="sets">${x.sets.map((s,j)=>`<button class="set${s.done?' on':''}" data-act="set" data-i="${i}" data-j="${j}" aria-pressed="${s.done}"><small>סט ${j+1}</small><b>${s.r}</b></button>`).join('')}</div>
-  <div class="adj">${e.time?'':`<div class="stp"><button data-act="adjw" data-i="${i}" data-d="-1" aria-label="פחות משקל">−</button><span>משקל <b>${num(x.w)}</b> ${e.u}</span><button data-act="adjw" data-i="${i}" data-d="1" aria-label="יותר משקל">+</button></div>`}
+  <div class="adj">${e.time||e.bw?'':`<div class="stp"><button data-act="adjw" data-i="${i}" data-d="-1" aria-label="פחות משקל">−</button><span>משקל <b>${num(x.w)}</b> ${e.u}</span><button data-act="adjw" data-i="${i}" data-d="1" aria-label="יותר משקל">+</button></div>`}
   <div class="stp"><button data-act="adjr" data-i="${i}" data-d="-1" aria-label="פחות">−</button><span>${e.time?'שניות':'חזרות'} <b>${x.sets.find(s=>!s.done)?.r??x.tr}</b></span><button data-act="adjr" data-i="${i}" data-d="1" aria-label="יותר">+</button></div></div>
-  <details class="tips" data-k="${key}"${openTips.has(key)?' open':''}><summary>איך עושים נכון</summary><ul>${e.tips.map(t=>`<li>${t}</li>`).join('')}</ul></details></article>`}).join('');
+  <details class="tips" data-k="${key}"${openTips.has(key)?' open':''}><summary>איך עושים נכון ואיך המכשיר נראה</summary>${howHtml(x.id,false)}</details></article>`}).join('');
  h+=`<div style="margin-top:6px">${left?confirmBtn('finish','סיים אימון',`לסיים? חסרים ${left} סטים`,'primary wide'):`<button class="btn primary wide" data-act="finish">סיים אימון</button>`}</div>`;
  return h;
 }
@@ -545,7 +574,7 @@ function render(){
  V.innerHTML=tab==='cardio'?rCardio():rWeights();
  $('#demo').hidden=!demo;
  if(tab==='cardio'){const L=cardio().slice(-30);line($('#lc'),L.map(c=>({l:dm(c.date),full:fullDate(c.date),v:+c[metric]||0})),C,MET[metric][1],$('#ro'))}
- else if(exSel&&$('#lw')){const e=EX[exSel],pts=[];workouts().filter(w=>w.status==='done').forEach(w=>(w.ex||[]).forEach(x=>{if(x.id===exSel&&x.sets.some(s=>s.done))pts.push({l:dm(w.date),full:fullDate(w.date),v:e.time?Math.max(...x.sets.filter(s=>s.done).map(s=>s.r)):x.w})}));line($('#lw'),pts,WC,e.time?'שניות':e.u,$('#row'))}
+ else if(exSel&&$('#lw')){const e=EX[exSel],pts=[];workouts().filter(w=>w.status==='done').forEach(w=>(w.ex||[]).forEach(x=>{if(x.id===exSel&&x.sets.some(s=>s.done))pts.push({l:dm(w.date),full:fullDate(w.date),v:e.time||e.bw?Math.max(...x.sets.filter(s=>s.done).map(s=>s.r)):x.w})}));line($('#lw'),pts,WC,e.time?'שניות':e.bw?'חזרות':e.u,$('#row'))}
 }
 
 /* ---------- sheets ---------- */

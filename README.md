@@ -15,3 +15,7 @@
 ```bash
 npx serve .   # הרצה מקומית
 ```
+
+## קרדיטים
+
+איורי התרגילים בתיקייה `img/` לקוחים מ־[Everkinetic](https://github.com/everkinetic/data) (Greg Priday), ברישיון [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). שינינו את הצבע (קווים בהירים על רקע שקוף) וחתכנו את השוליים; התמונות המעובדות זמינות באותו רישיון.
