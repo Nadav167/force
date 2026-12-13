@@ -404,7 +404,7 @@ function suggest(L){
 function target(k,exclude){
  const e=EX[k];
  const done=workouts().filter(w=>w.status==='done'&&w.id!==exclude);
- const n=done.length<4?2:3;
+ const n=3;
  const hist=[];done.forEach(w=>(w.ex||[]).forEach(x=>{if(x.id===k)hist.push(x)}));
  if(!hist.length)return{w:e.start,tr:e.rmin,n};
  const ok=x=>x.sets.length&&x.sets.every(s=>s.done)&&Math.min(...x.sets.map(s=>s.r))>=x.tr;
@@ -523,7 +523,7 @@ function rWeights(){
  const W=workouts(),act=W.find(w=>w.status==='active');
  if(act)return rActive(act);
  const done=W.filter(w=>w.status==='done'),nl=nextLetter(),P=PLAN[nl],dow=new Date().getDay();
- const n=done.length<4?2:3,mins=Math.round(P.ex.length*n*2.6+10);
+ const n=3,mins=Math.round(P.ex.length*n*2.6+10);
  const when=DOW2L[dow]===nl?'היום':`מתוכנן ליום ${DN[P.dow]}`;
  let h=`<section class="hero plate-hero">${plateSvg(nl)}<div><span class="pill">האימון הבא · ${when}</span><h1>${P.name}</h1><p>${P.ex.length} תרגילים · ${n} סטים לתרגיל · בערך ${mins} דק׳ כולל חימום</p>
  <button class="btn primary" data-act="start" data-k="${nl}">התחל אימון</button>
@@ -540,7 +540,7 @@ function rWeights(){
  <details class="tips" data-k="${key}"${openTips.has(key)?' open':''}><summary>איך עושים נכון</summary>${howHtml(k,true)}</details></div>`}).join('')}
  <details class="how"><summary>איך התוכנית עובדת</summary><ul>
  <li>שלושה אימוני גוף מלא בשבוע: A בראשון, B בשלישי, C בחמישי. אם פספסת יום, האפליקציה פשוט ממשיכה לאימון הבא בסבב.</li>
- <li>בארבעת האימונים הראשונים עושים 2 סטים לכל תרגיל כדי ללמוד את התנועה, ואחר כך 3.</li>
+ <li>3 סטים לכל תרגיל. אפשר להוסיף או להוריד סט בתוך אימון עם − / + של הסטים.</li>
  <li>המשקלים ההתחלתיים הם הערכה, כי כל מכונה שונה. בחר משקל שבסוף הסט היו נשארות לך עוד 2–3 חזרות, ועדכן עם − / + תוך כדי האימון.</li>
  <li>אם השלמת את כל הסטים, בפעם הבאה מוסיפים חזרה. כשמגיעים לקצה הטווח (12 חזרות) מעלים משקל וחוזרים ל־10. אם נכשלת פעמיים באותו משקל, המשקל יורד ב־10%.</li>
  <li>מנוחה של 90 שניות בין סטים. הטיימר נדלק לבד כשמסמנים סט.</li>
@@ -568,6 +568,7 @@ function rActive(w){
   <p class="target">היעד היום: <b>${tgtText(x.id,{n:x.sets.length,tr:x.tr,w:x.w})}</b></p>
   <div class="sets">${x.sets.map((s,j)=>`<button class="set${s.done?' on':''}" data-act="set" data-i="${i}" data-j="${j}" aria-pressed="${s.done}"><small>סט ${j+1}</small><b>${s.r}</b></button>`).join('')}</div>
   <div class="adj">${e.time||e.bw?'':`<div class="stp"><button data-act="adjw" data-i="${i}" data-d="-1" aria-label="פחות משקל">−</button><span>משקל <b>${num(x.w)}</b> ${e.u}</span><button data-act="adjw" data-i="${i}" data-d="1" aria-label="יותר משקל">+</button></div>`}
+  <div class="stp"><button data-act="adjn" data-i="${i}" data-d="-1" aria-label="סט אחד פחות">−</button><span>סטים <b>${x.sets.length}</b></span><button data-act="adjn" data-i="${i}" data-d="1" aria-label="עוד סט">+</button></div>
   <div class="stp"><button data-act="adjr" data-i="${i}" data-d="-1" aria-label="פחות">−</button><span>${e.time?'שניות':'חזרות'} <b>${x.sets.find(s=>!s.done)?.r??x.tr}</b></span><button data-act="adjr" data-i="${i}" data-d="1" aria-label="יותר">+</button></div></div>
   <details class="tips" data-k="${key}"${openTips.has(key)?' open':''}><summary>איך עושים נכון ואיך המכשיר נראה</summary>${howHtml(x.id,false)}</details></article>`}).join('');
  h+=`<div style="margin-top:6px">${left?confirmBtn('finish','סיים אימון',`לסיים? חסרים ${left} סטים`,'primary wide'):`<button class="btn primary wide" data-act="finish">סיים אימון</button>`}</div>`;
@@ -688,6 +689,7 @@ document.addEventListener('click',e=>{
   case 'set':editActive(w=>{const x=w.ex[+t.dataset.i],s=x.sets[+t.dataset.j];s.done=!s.done;if(s.done){const last=w.ex.every(y=>y.sets.every(z=>z.done));if(!last)startRest(EX[x.id]&&EX[x.id].time?60:90);else{clearInterval(restI);restEl.hidden=true;toast('כל הסטים הושלמו. אפשר לסיים!')}}});break;
   case 'adjw':editActive(w=>{const x=w.ex[+t.dataset.i],e=EX[x.id];x.w=Math.max(0,+(x.w+(+t.dataset.d)*e.inc).toFixed(1))});break;
   case 'adjr':editActive(w=>{const x=w.ex[+t.dataset.i],e=EX[x.id],st=e.time?5:1;x.sets.forEach(s=>{if(!s.done)s.r=Math.max(1,s.r+(+t.dataset.d)*st)})});break;
+  case 'adjn':editActive(w=>{const x=w.ex[+t.dataset.i];if(+t.dataset.d>0){if(x.sets.length<6){const nx=x.sets.find(s=>!s.done);x.sets.push({r:nx?nx.r:x.tr,done:false})}}else if(x.sets.length>1&&!x.sets[x.sets.length-1].done)x.sets.pop()});break;
   case 'finish':finish();break;
   case 'rest-add':restEnd+=15000;tickRest();break;
   case 'rest-x':clearInterval(restI);restEl.hidden=true;break;
