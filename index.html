@@ -308,6 +308,7 @@ const EX={
  hammercable:{he:'כפיפת פטישים בחבל',en:'cable rope hammer curl',t:'כבל',rmin:10,rmax:12,start:10,inc:2.5,tips:['חבל בגלגלת התחתונה, אגודלים כלפי מעלה','מרפקים צמודים לגוף ולא זזים','לעלות עד הכתפיים ולרדת לאט']},
  vpushdown:{he:'פשיטת מרפקים בידית V',en:'v bar triceps pushdown',t:'כבל',rmin:10,rmax:12,start:12.5,inc:2.5,tips:['ידית V (משולש) בגלגלת העליונה','מרפקים צמודים לצדי הגוף כל הזמן','ליישר עד הסוף ולחזור לאט עד 90°']},
  barpushdown:{he:'פשיטת מרפקים במוט בכבל',en:'straight bar cable triceps pushdown',t:'כבל',rmin:10,rmax:12,start:12.5,inc:2.5,tips:['מוט קצר בגלגלת העליונה, אחיזה מלמעלה ברוחב הכתפיים','מרפקים צמודים לצדי הגוף ולא זזים','לדחוף עד יישור מלא ולחזור לאט עד 90°']},
+ reversefly:{he:'פרפר הפוך במכונה',en:'reverse pec deck rear delt fly machine',t:'מכונה',rmin:12,rmax:15,start:10,inc:2.5,tips:['יושבים עם הפנים למשענת, חזה צמוד אליה','ידיות בגובה הכתפיים, מרפקים מעט כפופים','לפתוח את הידיים לאחור ולקרב שכמות, לחזור לאט']},
  curl:{he:'כפיפת מרפקים במוט בכבל',en:'cable bicep curl',t:'כבל',rmin:10,rmax:12,start:10,inc:2.5,tips:['מרפקים צמודים לגוף ולא זזים','לכופף עד הסוף ולסחוט','לחזור לאט עד יישור כמעט מלא']},
  pushdown:{he:'פשיטת מרפקים בכבל',en:'tricep rope pushdown',t:'כבל',rmin:10,rmax:12,start:10,inc:2.5,tips:['מרפקים צמודים לצדי הגוף','ליישר את הידיים עד הסוף ולפתוח את החבל','לחזור עד 90° בלי שהמרפקים יעלו']}
 };
@@ -334,6 +335,7 @@ const LOOK={
  hammercable:'עמוד כבלים: הגלגלת למטה ומחברים חבל (Rope).',
  vpushdown:'עמוד כבלים: הגלגלת למעלה ומחברים ידית משולש (V-bar).',
  barpushdown:'עמוד כבלים: הגלגלת למעלה ומחברים מוט קצר ישר.',
+ reversefly:'אותה מכונת פרפר (Pec Deck), רק יושבים הפוך, עם הפנים למשענת. בהרבה מכונות מזיזים את הידיות לאחור. לפעמים כתוב Rear Delt.',
  curl:'עמוד כבלים: מורידים את הגלגלת למטה ומחברים מוט קצר.',
  pushdown:'עמוד כבלים: מעלים את הגלגלת למעלה ומחברים חבל (Rope).'
 };
@@ -587,7 +589,7 @@ function rWeights(){
  return h;
 }
 const OLD=new Set(['legpress','legcurl','goblet','abcrunch','machrow']);
-const ADDORDER=['curl','barpushdown','pushdown','hammercable','vpushdown','machcurl','machtri'];
+const ADDORDER=['reversefly','curl','barpushdown','pushdown','hammercable','vpushdown','machcurl','machtri'];
 function addHtml(w){const have=new Set(w.ex.map(x=>x.id));const ks=[...ADDORDER,...Object.keys(EX).filter(k=>!ADDORDER.includes(k))].filter(k=>!have.has(k)&&!OLD.has(k));
  return `<details class="addx" data-k="addx"${openTips.has('addx')?' open':''}><summary>+ הוסף תרגיל לאימון</summary><div class="chips">${ks.map(k=>`<button class="chip" data-act="addex" data-k="${k}">${EX[k].he}</button>`).join('')}</div></details>`}
 function rActive(w){
