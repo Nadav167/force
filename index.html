@@ -219,6 +219,13 @@ details.tips ul{margin:4px 0 8px;padding-inline-start:18px;font-size:14px;color:
 .ex{scroll-margin-top:150px;background:var(--p1);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:12px;transition:border-color .2s}
 .ex.done{border-color:color-mix(in srgb,var(--a) 55%,var(--line))}
 .ex-h{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:12px;align-items:center}
+.cov{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.cv{font-size:12px;font-weight:600;border-radius:99px;padding:4px 10px;min-height:28px;display:inline-flex;align-items:center;border:1px solid transparent}
+.cv.on{color:var(--a2);background:color-mix(in srgb,var(--a) 14%,transparent)}
+.cv.miss{color:#ff9b9b;border-color:rgba(255,107,107,.55);background:rgba(255,107,107,.1)}
+button.cv.miss{min-height:34px;padding:0 12px}
+.covw{font-size:13px;color:#ff9b9b;margin:8px 0 0}
+.covok{font-size:12px;color:var(--a2);margin:8px 0 0;font-weight:600}
 .exb{display:flex;gap:6px;align-items:center}
 .swb{min-height:40px;padding:0 12px;border-radius:12px;background:var(--p3);border:1px solid var(--line);font-size:14px;font-weight:600;color:var(--a2);white-space:nowrap}
 .exb .vid{padding:0 10px}
@@ -599,6 +606,7 @@ function rWeights(){
  h+=`<section class="card"><div class="row-h"><h2>התוכנית</h2><div class="chips">${['A','B','C'].map(x=>`<button class="chip" data-act="pday" data-k="${x}" aria-pressed="${pd===x}">${x} · ${DN[PLAN[x].dow]}</button>`).join('')}</div></div>
  ${PLAN[pd].ex.map((k,i)=>{const e=EX[k],t=target(k),key='p-'+pd+k;return `<div class="prog-row"><span class="n">${i+1}</span><div><h3>${e.he}</h3><span class="tag">${e.t}</span></div><span class="tgt">${tgtText(k,t)}</span>
  <details class="tips" data-k="${key}"${openTips.has(key)?' open':''}><summary>איך עושים נכון</summary>${howHtml(k,true)}</details></div>`}).join('')}
+ ${coverHtml(PLAN[pd].ex,false)}
  <details class="how"><summary>איך התוכנית עובדת</summary><ul>
  <li>שלושה אימוני גוף מלא בשבוע: A בראשון, B בשלישי, C בחמישי. אם פספסת יום, האפליקציה פשוט ממשיכה לאימון הבא בסבב.</li>
  <li>3 סטים לכל תרגיל. אפשר להוסיף או להוריד סט בתוך אימון עם − / + של הסטים.</li>
@@ -629,6 +637,11 @@ const GRP={legext:['legs'],abductor:['legs'],adductor:['legs'],kickback:['legs']
  curl:['biceps'],machcurl:['biceps'],hammercable:['biceps'],
  barpushdown:['triceps'],pushdown:['triceps'],machtri:['triceps'],vpushdown:['triceps'],
  plank:['core'],crunch:['core'],abcrunch:['core']};
+const GDEF={legs:'legext',chest:'chestpress',back:'pulldown',shoulders:'shoulderpress',biceps:'curl',triceps:'barpushdown',core:'plank'};
+const covered=ids=>{const c=new Set();ids.forEach(k=>(GRP[k]||[]).forEach(g=>c.add(g)));return c};
+function coverHtml(ids,live){const c=covered(ids);const miss=Object.keys(GROUPS).filter(g=>!c.has(g));
+ if(live)return miss.length?`<div class="cov">${miss.map(g=>`<button class="cv miss" data-act="addgrp" data-k="${g}">+ ${GROUPS[g]}</button>`).join('')}</div><p class="covw">חסר באימון: ${miss.map(g=>GROUPS[g]).join(', ')}. לחץ כדי להוסיף תרגיל.</p>`:`<p class="covok">✓ כל קבוצות השרירים באימון</p>`;
+ return `<div class="cov">${Object.keys(GROUPS).map(g=>c.has(g)?`<span class="cv on">✓ ${GROUPS[g]}</span>`:live?`<button class="cv miss" data-act="addgrp" data-k="${g}">+ ${GROUPS[g]}</button>`:`<span class="cv miss">✕ ${GROUPS[g]}</span>`).join('')}</div>${miss.length&&live?`<p class="covw">חסרים באימון: ${miss.map(g=>GROUPS[g]).join(', ')}. לחץ על הקבוצה כדי להוסיף תרגיל.</p>`:''}`}
 function swapOptions(id,have){const g=GRP[id]||[];return Object.keys(EX).filter(k=>k!==id&&!have.has(k)&&!OLD.has(k)&&(GRP[k]||[]).some(x=>g.includes(x)))}
 function swapSheet(i){
  const a=active();if(!a)return;const x=a.ex[i];if(!x)return;const e=EX[x.id];
@@ -643,7 +656,7 @@ function addHtml(w){const have=new Set(w.ex.map(x=>x.id));const ks=[...ADDORDER,
  return `<details class="addx" data-k="addx"${openTips.has('addx')?' open':''}><summary>+ הוסף תרגיל לאימון</summary><div class="chips">${ks.map(k=>`<button class="chip" data-act="addex" data-k="${k}">${EX[k].he}</button>`).join('')}</div></details>`}
 function rActive(w){
  const tot=w.ex.reduce((a,x)=>a+x.sets.length,0),dn=w.ex.reduce((a,x)=>a+x.sets.filter(s=>s.done).length,0),left=tot-dn;
- let h=`<section class="card act-head"><div class="act-top">${plateSvg(w.day,1)}<div><h2>${PLAN[w.day]?PLAN[w.day].name:esc(w.day)}</h2><span class="mute small">${fullDate(w.date)} · ${dn}/${tot} סטים</span></div><span class="sp"></span>${confirmBtn('cancel','בטל','לבטל?','ghost warn')}</div><div class="pbar"><i style="width:${(dn/(tot||1)*100).toFixed(1)}%"></i></div></section>
+ let h=`<section class="card act-head"><div class="act-top">${plateSvg(w.day,1)}<div><h2>${PLAN[w.day]?PLAN[w.day].name:esc(w.day)}</h2><span class="mute small">${fullDate(w.date)} · ${dn}/${tot} סטים</span></div><span class="sp"></span>${confirmBtn('cancel','בטל','לבטל?','ghost warn')}</div><div class="pbar"><i style="width:${(dn/(tot||1)*100).toFixed(1)}%"></i></div>${coverHtml(w.ex.map(x=>x.id),true)}</section>
  <p class="warm">לפני שמתחילים: 5 דקות הליכה מהירה בהליכון לחימום.</p>`;
  h+=w.ex.map((x,i)=>{const e=EX[x.id];if(!e)return'';const all=x.sets.every(s=>s.done),key='a-'+x.id+i;
   return `<article class="ex${all?' done':''}"><div class="ex-h"><span class="n">${all?'✓':i+1}</span><div><h3>${e.he}</h3><span class="tag">${e.t}</span></div><div class="exb"><button class="swb" data-act="swap" data-i="${i}" aria-label="החלף את ${e.he}">⇄ החלף</button><a class="vid" href="${vid(e)}" target="_blank" rel="noopener" aria-label="סרטון הדגמה: ${e.he}">${ICO.play}סרטון</a></div></div>
@@ -810,6 +823,7 @@ document.addEventListener('click',e=>{
   case 'hold':startHold(+t.dataset.i);break;
   case 'hold-x':if(hold&&hold.phase==='hold'){const el=Math.floor((Date.now()-hold.start)/1000);endHold(el>=1?el:0)}else endHold(0);break;
   case 'fab':if(tab==='cardio'){if(demo){toast('מצב דוגמה — צא ממנו כדי לרשום באמת');return}logSheet(null)}else if(active()){const el=[...document.querySelectorAll('.ex')].find(x=>!x.classList.contains('done'));if(el)el.scrollIntoView({behavior:'smooth',block:'start'});else{const f=document.querySelector('[data-act=finish],[data-k=finish]');f&&f.scrollIntoView({behavior:'smooth',block:'center'})}}else startWorkout(nextLetter());break;
+  case 'addgrp':{const a=active();if(!a)return;const have=new Set(a.ex.map(x=>x.id));let k2=GDEF[k];if(have.has(k2))k2=Object.keys(EX).find(e=>!OLD.has(e)&&!have.has(e)&&(GRP[e]||[]).includes(k));if(!k2)return;editActive(w=>{const tg=target(k2,w.id);w.ex.push({id:k2,w:tg.w,tr:tg.tr,sets:Array.from({length:tg.n},()=>({r:tg.tr,done:false}))})});toast(`נוסף: ${EX[k2].he}`);break}
   case 'swap':swapSheet(+t.dataset.i);break;
   case 'swapto':{const i=+t.dataset.i,from=EX[(active()||{ex:[]}).ex[i]?.id]?.he;editActive(w=>{const tg=target(k,w.id);w.ex[i]={id:k,w:tg.w,tr:tg.tr,sets:Array.from({length:tg.n},()=>({r:tg.tr,done:false}))}});closeSheet();toast(`${from||''} ⇄ ${EX[k].he}`);break}
   case 'finish':finish();break;
