@@ -27,13 +27,28 @@ html,body,button,a,input,label,summary,.set,.chip{touch-action:manipulation}
 [hidden]{display:none!important}
 html{background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,Heebo,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;min-height:100vh}
-body::before{content:"";position:fixed;inset:0 0 auto;height:420px;pointer-events:none;background:radial-gradient(120% 90% at 50% -10%,color-mix(in srgb,var(--a) 26%,transparent),transparent 70%);transition:background .5s;z-index:0}
+html{background:#06070a}
+body{background:transparent}
+body::before,body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;transition:opacity .6s}
+body::before{background:radial-gradient(42% 28% at 88% 6%,rgba(255,90,54,.55),transparent 72%),radial-gradient(50% 32% at 4% 38%,rgba(74,131,255,.42),transparent 72%),radial-gradient(45% 30% at 92% 72%,rgba(150,92,255,.32),transparent 72%),radial-gradient(50% 30% at 15% 98%,rgba(255,140,80,.28),transparent 72%)}
+body::after{opacity:0;background:radial-gradient(42% 28% at 88% 6%,rgba(74,131,255,.55),transparent 72%),radial-gradient(50% 32% at 4% 38%,rgba(150,92,255,.38),transparent 72%),radial-gradient(45% 30% at 92% 72%,rgba(40,190,220,.28),transparent 72%),radial-gradient(50% 30% at 15% 98%,rgba(74,131,255,.3),transparent 72%)}
+body[data-tab=weights]::before{opacity:0}body[data-tab=weights]::after{opacity:1}
 h1,h2,h3{margin:0;line-height:1.1;font-weight:700;text-wrap:balance}
 b,.num{font-variant-numeric:tabular-nums}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 :focus-visible{outline:2px solid var(--a2);outline-offset:2px}
 .mute{color:var(--mute)}.small{font-size:13px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+/* Liquid glass surfaces: blur only on the big panels (smooth scrolling on iPhone); inner pieces are tinted glass without their own blur */
+.card,.tile,.hero,.ex,.act-head,.next,.addx{background:linear-gradient(155deg,rgba(255,255,255,.13),rgba(255,255,255,.035) 45%,rgba(255,255,255,.07)),rgba(18,20,26,.42);-webkit-backdrop-filter:blur(26px) saturate(185%);backdrop-filter:blur(26px) saturate(185%);border:1px solid rgba(255,255,255,.13);box-shadow:inset 0 1px 1px rgba(255,255,255,.3),inset 0 -1px 1px rgba(255,255,255,.06),0 22px 44px -22px rgba(0,0,0,.8)}
+.ex.done{background:linear-gradient(155deg,color-mix(in srgb,var(--a) 22%,transparent),rgba(255,255,255,.03) 50%,rgba(255,255,255,.06)),rgba(18,20,26,.42)}
+.kpis div,.stp,.set:not(.on),.hrow,.wd,.pbar,.seg,.calc,.chip:not([aria-pressed=true]),.prog-row .n,.ex-h .n,.swb{background:linear-gradient(155deg,rgba(255,255,255,.09),rgba(255,255,255,.025));border-color:rgba(255,255,255,.12);box-shadow:inset 0 1px 1px rgba(255,255,255,.18)}
+.ex.done .ex-h .n{background:var(--a)}
+.wd.today{background:linear-gradient(155deg,color-mix(in srgb,var(--a) 30%,transparent),rgba(255,255,255,.03))}
+.bar .col{background:rgba(255,255,255,.06)}
+.prog-row{border-top-color:rgba(255,255,255,.08)}
 </style>
 </head>
 <body data-tab="cardio">
@@ -202,7 +217,7 @@ details.tips ul{margin:4px 0 8px;padding-inline-start:18px;font-size:14px;color:
 .pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--a2),var(--a));border-radius:99px;transition:width .3s;margin-inline-start:0}
 .warm{font-size:14px;color:var(--mute);margin:0 4px 12px}
 .ex{scroll-margin-top:150px;background:var(--p1);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:12px;transition:border-color .2s}
-.ex.done{border-color:color-mix(in srgb,var(--a) 55%,var(--line));background:color-mix(in srgb,var(--a) 7%,var(--p1))}
+.ex.done{border-color:color-mix(in srgb,var(--a) 55%,var(--line))}
 .ex-h{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:12px;align-items:center}
 .exb{display:flex;gap:6px;align-items:center}
 .swb{min-height:40px;padding:0 12px;border-radius:12px;background:var(--p3);border:1px solid var(--line);font-size:14px;font-weight:600;color:var(--a2);white-space:nowrap}
