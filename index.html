@@ -48,7 +48,8 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .sync::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--dim)}
 .sync.on::before{background:#4fd18b}.sync.err::before{background:#ff6b6b}
 .icon-btn{width:44px;height:44px;border-radius:14px;background:var(--p2);display:grid;place-items:center;border:1px solid var(--line)}
-.icon-btn svg{width:20px;height:20px}
+.icon-btn svg{width:20px;height:20px;position:relative;z-index:1}
+.icon-btn.glass{border-radius:50%;position:relative}
 .banner{display:flex;align-items:center;gap:10px;background:var(--p2);border:1px dashed var(--line);border-radius:16px;padding:10px 14px;margin-bottom:14px;font-size:14px}
 .banner .sp{flex:1}
 .banner button{color:var(--a2);font-weight:600;min-height:36px;padding:0 6px}
@@ -61,7 +62,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
   </div>
   <div class="sp"></div>
   <button class="sync" id="sync" data-act="settings">במכשיר</button>
-  <button class="icon-btn" data-act="settings" aria-label="הגדרות"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+  <button class="icon-btn glass" data-act="settings" aria-label="הגדרות"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 </header>
 <div class="banner" id="demo" hidden><span>מצב דוגמה · נתונים לדוגמה בלבד, שום דבר לא נשמר</span><span class="sp"></span><button data-act="demo-off">יציאה</button></div>
 
@@ -200,7 +201,7 @@ details.tips ul{margin:4px 0 8px;padding-inline-start:18px;font-size:14px;color:
 .pbar{height:8px;border-radius:99px;background:var(--p3);margin-top:12px;overflow:hidden}
 .pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--a2),var(--a));border-radius:99px;transition:width .3s;margin-inline-start:0}
 .warm{font-size:14px;color:var(--mute);margin:0 4px 12px}
-.ex{background:var(--p1);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:12px;transition:border-color .2s}
+.ex{scroll-margin-top:150px;background:var(--p1);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:12px;transition:border-color .2s}
 .ex.done{border-color:color-mix(in srgb,var(--a) 55%,var(--line));background:color-mix(in srgb,var(--a) 7%,var(--p1))}
 .ex-h{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:12px;align-items:center}
 .exb{display:flex;gap:6px;align-items:center}
@@ -229,19 +230,26 @@ details.tips ul{margin:4px 0 8px;padding-inline-start:18px;font-size:14px;color:
 .stp button{width:44px;height:44px;font-size:22px;color:var(--a2)}
 .stp span{flex:1;text-align:center;font-size:12px;color:var(--mute);white-space:nowrap;line-height:1.2;display:grid}
 .stp span b{font-size:17px;color:var(--ink)}
-.rest{position:fixed;inset-inline:0;margin-inline:auto;bottom:calc(92px + env(safe-area-inset-bottom));width:max-content;max-width:calc(100% - 32px);z-index:30;display:flex;align-items:center;gap:6px;background:var(--ink);color:#111;border-radius:99px;padding:6px 6px 6px 8px;box-shadow:0 12px 30px rgba(0,0,0,.5);font-weight:600}
-.rest b{font-size:20px;font-variant-numeric:tabular-nums;padding:0 8px}
-.rest button{min-height:40px;min-width:40px;border-radius:99px;background:#e2dfd8;padding:0 12px;font-size:14px}
+.rest{position:fixed;inset-inline:0;margin-inline:auto;bottom:calc(100px + env(safe-area-inset-bottom));width:max-content;max-width:calc(100% - 32px);z-index:30;display:flex;align-items:center;gap:6px;color:var(--ink);border-radius:99px;padding:6px 6px 6px 8px;font-weight:600}
+.rest b{font-size:20px;font-variant-numeric:tabular-nums;padding:0 8px;color:var(--a2);position:relative;z-index:1}
+.rest>*{position:relative;z-index:1}
+.rest button{min-height:40px;min-width:40px;border-radius:99px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.14);padding:0 12px;font-size:14px}
 </style>
 
 <style>
-.tabbar{position:fixed;z-index:20;inset-inline:0;bottom:0;padding:10px 16px calc(12px + env(safe-area-inset-bottom));display:flex;justify-content:center;pointer-events:none}
-.tabbar nav{pointer-events:auto;display:grid;grid-template-columns:1fr 1fr;gap:6px;width:min(420px,100%);padding:6px;border-radius:24px;background:color-mix(in srgb,var(--p2) 82%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--line);box-shadow:0 18px 40px rgba(0,0,0,.5)}
-.tabbar button{min-height:56px;border-radius:18px;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:600;color:var(--mute);transition:background .25s,color .25s}
-.tabbar svg{width:24px;height:24px}
-.tabbar button[aria-selected=true]{color:#fff}
-.tabbar button[data-tab=cardio][aria-selected=true]{background:var(--c)}
-.tabbar button[data-tab=weights][aria-selected=true]{background:var(--w)}
+.glass{background:linear-gradient(155deg,rgba(255,255,255,.17),rgba(255,255,255,.04) 42%,rgba(255,255,255,.09)),rgba(24,27,34,.62);-webkit-backdrop-filter:blur(28px) saturate(190%);backdrop-filter:blur(28px) saturate(190%);border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 1px rgba(255,255,255,.42),inset 0 -1px 1px rgba(255,255,255,.08),inset 0 0 20px rgba(255,255,255,.05),0 18px 40px -12px rgba(0,0,0,.7)}
+.glass::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(90% 70% at 25% -10%,rgba(255,255,255,.22),transparent 60%)}
+.tabbar{position:fixed;z-index:20;inset-inline:0;bottom:0;padding:10px 16px calc(14px + env(safe-area-inset-bottom));display:flex;justify-content:center;align-items:center;gap:10px;pointer-events:none}
+.tabbar nav{position:relative;pointer-events:auto;display:grid;grid-template-columns:1fr 1fr;width:min(300px,calc(100% - 82px));padding:5px;border-radius:999px}
+.lens{position:absolute;z-index:0;top:5px;bottom:5px;inset-inline-start:5px;width:calc(50% - 5px);border-radius:999px;background:linear-gradient(160deg,color-mix(in srgb,var(--a2) 55%,var(--a)),var(--a) 60%,color-mix(in srgb,var(--a) 80%,#000));box-shadow:inset 0 1px 1px rgba(255,255,255,.55),inset 0 -2px 4px rgba(0,0,0,.18),0 6px 18px -6px var(--a);transition:transform .5s cubic-bezier(.34,1.45,.64,1),background .35s}
+body[data-tab=weights] .lens{transform:translateX(-100%)}
+.tabbar nav button{position:relative;z-index:1;min-height:56px;border-radius:999px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;font-weight:600;color:rgba(243,241,236,.62);transition:color .3s,transform .15s}
+.tabbar nav button:active,.fab:active{transform:scale(.94)}
+.tabbar svg{width:23px;height:23px}
+.tabbar nav button[aria-selected=true]{color:#fff}
+.fab{position:relative;pointer-events:auto;width:66px;height:66px;flex:none;border-radius:50%;display:grid;place-items:center;color:var(--a2);transition:transform .15s,color .3s}
+.fab svg{width:26px;height:26px;position:relative;z-index:1}
+.fab[hidden]{display:none}
 .sheet{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center}
 .sheet[hidden]{display:none}
 .sc{width:min(620px,100%);max-height:92vh;overflow:auto;background:var(--p1);border:1px solid var(--line);border-radius:28px 28px 0 0;padding:10px 18px calc(22px + env(safe-area-inset-bottom));animation:up .28s ease-out}
@@ -262,14 +270,14 @@ details.tips ul{margin:4px 0 8px;padding-inline-start:18px;font-size:14px;color:
 .calc b{font-size:30px;font-weight:800;color:var(--a2)}
 .acts{display:flex;gap:10px;margin-top:18px}
 .acts .btn{flex:1}
-.toast{position:fixed;z-index:60;top:calc(14px + env(safe-area-inset-top));inset-inline:0;margin-inline:auto;width:max-content;max-width:calc(100% - 32px);background:var(--ink);color:#111;padding:10px 18px;border-radius:99px;font-weight:600;font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.5);animation:up .25s}
+.toast{position:fixed;z-index:60;top:calc(14px + env(safe-area-inset-top));inset-inline:0;margin-inline:auto;width:max-content;max-width:calc(100% - 32px);color:var(--ink);padding:10px 18px;border-radius:99px;font-weight:600;font-size:15px;animation:up .25s}
 </style>
-<div class="tabbar"><nav role="tablist">
+<div class="tabbar"><nav class="glass" role="tablist"><span class="lens" aria-hidden="true"></span>
   <button role="tab" data-tab="cardio" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg>אירובי</button>
   <button role="tab" data-tab="weights" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/></svg>משקולות</button>
-</nav></div>
+</nav><button class="fab glass" id="fab" data-act="fab" aria-label="רשום הליכה"></button></div>
 <div class="sheet" id="sheet" hidden><div class="sc" id="sc" role="dialog" aria-modal="true"></div></div>
-<div class="rest" id="rest" hidden></div>
+<div class="rest glass" id="rest" hidden></div>
 <div class="hold" id="hold" hidden><div class="hc"><small id="hlab"></small><b id="hnum"></b><div class="hbar"><i id="hbar"></i></div><button class="btn" data-act="hold-x" id="hbtn">ביטול</button></div></div>
 
 <script>
@@ -636,12 +644,15 @@ function rActive(w){
 }
 
 /* ---------- render ---------- */
+const FABI={plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg>',next:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>'};
+function fabRender(){const f=$('#fab');if(!f)return;let k,l;if(tab==='cardio'){k='plus';l='רשום הליכה'}else if(active()){k='next';l='לתרגיל הבא שלא הושלם'}else{k='play';l='התחל את האימון הבא'}if(f.dataset.k!==k){f.dataset.k=k;f.innerHTML=FABI[k]}f.setAttribute('aria-label',l);f.title=l}
 function render(){
  document.body.dataset.tab=tab;
  document.querySelectorAll('.tabbar button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===tab)));
  charts.clear();cro.disconnect();
  V.innerHTML=tab==='cardio'?rCardio():rWeights();
  $('#demo').hidden=!demo;
+ fabRender();
  if(tab==='cardio'){const L=cardio().slice(-30);line($('#lc'),L.map(c=>({l:dm(c.date),full:fullDate(c.date),v:+c[metric]||0})),C,MET[metric][1],$('#ro'))}
  else if(exSel&&$('#lw')){const e=EX[exSel],pts=[];workouts().filter(w=>w.status==='done').forEach(w=>(w.ex||[]).forEach(x=>{if(x.id===exSel&&x.sets.some(s=>s.done))pts.push({l:dm(w.date),full:fullDate(w.date),v:e.time||e.bw?Math.max(...x.sets.filter(s=>s.done).map(s=>s.r)):x.w})}));line($('#lw'),pts,WC,e.time?'שניות':e.bw?'חזרות':e.u,$('#row'))}
 }
@@ -701,7 +712,7 @@ function settingsSheet(){
 
 /* ---------- actions ---------- */
 let toastT;
-function toast(t){document.querySelectorAll('.toast').forEach(x=>x.remove());const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);clearTimeout(toastT);toastT=setTimeout(()=>d.remove(),2600)}
+function toast(t){document.querySelectorAll('.toast').forEach(x=>x.remove());const d=document.createElement('div');d.className='toast glass';d.textContent=t;document.body.appendChild(d);clearTimeout(toastT);toastT=setTimeout(()=>d.remove(),2600)}
 let restEnd=0,restI=null;
 const restEl=$('#rest');
 function startRest(s){restEnd=Date.now()+s*1000;clearInterval(restI);restI=setInterval(tickRest,250);tickRest()}
@@ -783,6 +794,7 @@ document.addEventListener('click',e=>{
   case 'addex':editActive(w=>{const tg=target(k,w.id);w.ex.push({id:k,w:tg.w,tr:tg.tr,sets:Array.from({length:tg.n},()=>({r:tg.tr,done:false}))})});toast(`נוסף: ${EX[k].he}`);break;
   case 'hold':startHold(+t.dataset.i);break;
   case 'hold-x':if(hold&&hold.phase==='hold'){const el=Math.floor((Date.now()-hold.start)/1000);endHold(el>=1?el:0)}else endHold(0);break;
+  case 'fab':if(tab==='cardio'){if(demo){toast('מצב דוגמה — צא ממנו כדי לרשום באמת');return}logSheet(null)}else if(active()){const el=[...document.querySelectorAll('.ex')].find(x=>!x.classList.contains('done'));if(el)el.scrollIntoView({behavior:'smooth',block:'start'});else{const f=document.querySelector('[data-act=finish],[data-k=finish]');f&&f.scrollIntoView({behavior:'smooth',block:'center'})}}else startWorkout(nextLetter());break;
   case 'swap':swapSheet(+t.dataset.i);break;
   case 'swapto':{const i=+t.dataset.i,from=EX[(active()||{ex:[]}).ex[i]?.id]?.he;editActive(w=>{const tg=target(k,w.id);w.ex[i]={id:k,w:tg.w,tr:tg.tr,sets:Array.from({length:tg.n},()=>({r:tg.tr,done:false}))}});closeSheet();toast(`${from||''} ⇄ ${EX[k].he}`);break}
   case 'finish':finish();break;
