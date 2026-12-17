@@ -203,6 +203,15 @@ details.tips ul{margin:4px 0 8px;padding-inline-start:18px;font-size:14px;color:
 .ex{background:var(--p1);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:12px;transition:border-color .2s}
 .ex.done{border-color:color-mix(in srgb,var(--a) 55%,var(--line));background:color-mix(in srgb,var(--a) 7%,var(--p1))}
 .ex-h{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:12px;align-items:center}
+.exb{display:flex;gap:6px;align-items:center}
+.swb{min-height:40px;padding:0 12px;border-radius:12px;background:var(--p3);border:1px solid var(--line);font-size:14px;font-weight:600;color:var(--a2);white-space:nowrap}
+.exb .vid{padding:0 10px}
+@media(max-width:400px){.exb{flex-direction:column;align-items:stretch}.exb>*{justify-content:center}}
+.swl{display:grid;gap:8px}
+.swo{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;align-items:center;text-align:start;width:100%;padding:8px 12px 8px 8px;border-radius:16px;background:var(--p2);border:1px solid var(--line);min-height:76px}
+.swo:active{border-color:var(--a)}
+.swo img,.swo .noimg{width:84px;height:64px;object-fit:contain;background:radial-gradient(120% 120% at 50% 0%,#20242c,#15171c);border-radius:12px}
+.swt{display:grid;gap:1px}.swt b{font-size:16px;font-weight:600}.swt small{font-size:13px;color:var(--mute)}.swt .tg{color:var(--a2);font-weight:600}
 .ex-h .n{width:36px;height:36px;border-radius:12px;background:var(--p3);display:grid;place-items:center;font-weight:700;color:var(--a2)}
 .ex.done .ex-h .n{background:var(--a);color:#fff}
 .ex-h h3{font-size:17px;font-weight:600}
@@ -589,6 +598,23 @@ function rWeights(){
  return h;
 }
 const OLD=new Set(['legpress','legcurl','goblet','abcrunch','machrow']);
+const GROUPS={legs:'רגליים וישבן',chest:'חזה',back:'גב',shoulders:'כתפיים',biceps:'יד קדמית',triceps:'יד אחורית',core:'בטן'};
+const GRP={legext:['legs'],abductor:['legs'],adductor:['legs'],kickback:['legs'],rdl:['legs'],legpress:['legs'],legcurl:['legs'],goblet:['legs'],
+ chestpress:['chest'],pecdeck:['chest'],
+ pulldown:['back'],vpulldown:['back'],cablerow:['back'],machrow:['back'],
+ shoulderpress:['shoulders'],lateral:['shoulders'],reversefly:['shoulders','back'],
+ curl:['biceps'],machcurl:['biceps'],hammercable:['biceps'],
+ barpushdown:['triceps'],pushdown:['triceps'],machtri:['triceps'],vpushdown:['triceps'],
+ plank:['core'],crunch:['core'],abcrunch:['core']};
+function swapOptions(id,have){const g=GRP[id]||[];return Object.keys(EX).filter(k=>k!==id&&!have.has(k)&&!OLD.has(k)&&(GRP[k]||[]).some(x=>g.includes(x)))}
+function swapSheet(i){
+ const a=active();if(!a)return;const x=a.ex[i];if(!x)return;const e=EX[x.id];
+ const have=new Set(a.ex.map(y=>y.id)),opts=swapOptions(x.id,have),g=(GRP[x.id]||[]).map(k=>GROUPS[k]).join(' / ');
+ const dn=x.sets.filter(z=>z.done).length;
+ openSheet(`<h2>החלפת ${e.he}</h2><p class="mute small" style="margin:-8px 0 14px">חלופות שעובדות על ${g||'אותה קבוצת שרירים'} · ההחלפה רק לאימון הזה${dn?` · ${dn} הסטים שסימנת בתרגיל הזה יימחקו`:''}</p>
+ ${opts.length?`<div class="swl">${opts.map(k=>{const o=EX[k],t=target(k,a.id);return `<button class="swo" data-act="swapto" data-i="${i}" data-k="${k}">${IMGS.has(k)?`<img src="/img/${k}-1.webp" alt="" loading="lazy">`:'<span class="noimg"></span>'}<span class="swt"><b>${o.he}</b><small>${o.t} · ${(GRP[k]||[]).map(z=>GROUPS[z]).join(' / ')}</small><small class="tg">${tgtText(k,t)}</small></span></button>`}).join('')}</div>`:'<p class="mute">אין כרגע תרגילים אחרים לקבוצת השרירים הזאת (או שכולם כבר באימון).</p>'}
+ <div class="acts"><button class="btn ghost" data-act="close">סגור</button></div>`,'swap');
+}
 const ADDORDER=['reversefly','curl','barpushdown','pushdown','hammercable','vpushdown','machcurl','machtri'];
 function addHtml(w){const have=new Set(w.ex.map(x=>x.id));const ks=[...ADDORDER,...Object.keys(EX).filter(k=>!ADDORDER.includes(k))].filter(k=>!have.has(k)&&!OLD.has(k));
  return `<details class="addx" data-k="addx"${openTips.has('addx')?' open':''}><summary>+ הוסף תרגיל לאימון</summary><div class="chips">${ks.map(k=>`<button class="chip" data-act="addex" data-k="${k}">${EX[k].he}</button>`).join('')}</div></details>`}
@@ -597,7 +623,7 @@ function rActive(w){
  let h=`<section class="card act-head"><div class="act-top">${plateSvg(w.day,1)}<div><h2>${PLAN[w.day]?PLAN[w.day].name:esc(w.day)}</h2><span class="mute small">${fullDate(w.date)} · ${dn}/${tot} סטים</span></div><span class="sp"></span>${confirmBtn('cancel','בטל','לבטל?','ghost warn')}</div><div class="pbar"><i style="width:${(dn/(tot||1)*100).toFixed(1)}%"></i></div></section>
  <p class="warm">לפני שמתחילים: 5 דקות הליכה מהירה בהליכון לחימום.</p>`;
  h+=w.ex.map((x,i)=>{const e=EX[x.id];if(!e)return'';const all=x.sets.every(s=>s.done),key='a-'+x.id+i;
-  return `<article class="ex${all?' done':''}"><div class="ex-h"><span class="n">${all?'✓':i+1}</span><div><h3>${e.he}</h3><span class="tag">${e.t}</span></div><a class="vid" href="${vid(e)}" target="_blank" rel="noopener" aria-label="סרטון הדגמה: ${e.he}">${ICO.play}סרטון</a></div>
+  return `<article class="ex${all?' done':''}"><div class="ex-h"><span class="n">${all?'✓':i+1}</span><div><h3>${e.he}</h3><span class="tag">${e.t}</span></div><div class="exb"><button class="swb" data-act="swap" data-i="${i}" aria-label="החלף את ${e.he}">⇄ החלף</button><a class="vid" href="${vid(e)}" target="_blank" rel="noopener" aria-label="סרטון הדגמה: ${e.he}">${ICO.play}סרטון</a></div></div>
   <p class="target">היעד היום: <b>${tgtText(x.id,{n:x.sets.length,tr:x.tr,w:x.w})}</b></p>
   <div class="sets">${x.sets.map((s,j)=>`<button class="set${s.done?' on':''}" data-act="set" data-i="${i}" data-j="${j}" aria-pressed="${s.done}"><small>סט ${j+1}</small><b>${s.r}</b></button>`).join('')}</div>
   <div class="adj">${e.time&&!all?`<button class="btn primary timer" data-act="hold" data-i="${i}">▶ טיימר ${x.sets.find(s=>!s.done)?.r??x.tr} שניות</button>`:''}${e.time||e.bw?'':`<div class="stp"><button data-act="adjw" data-i="${i}" data-d="-1" aria-label="פחות משקל">−</button><span>משקל <b>${num(x.w)}</b> ${e.u}</span><button data-act="adjw" data-i="${i}" data-d="1" aria-label="יותר משקל">+</button></div>`}
@@ -757,6 +783,8 @@ document.addEventListener('click',e=>{
   case 'addex':editActive(w=>{const tg=target(k,w.id);w.ex.push({id:k,w:tg.w,tr:tg.tr,sets:Array.from({length:tg.n},()=>({r:tg.tr,done:false}))})});toast(`נוסף: ${EX[k].he}`);break;
   case 'hold':startHold(+t.dataset.i);break;
   case 'hold-x':if(hold&&hold.phase==='hold'){const el=Math.floor((Date.now()-hold.start)/1000);endHold(el>=1?el:0)}else endHold(0);break;
+  case 'swap':swapSheet(+t.dataset.i);break;
+  case 'swapto':{const i=+t.dataset.i,from=EX[(active()||{ex:[]}).ex[i]?.id]?.he;editActive(w=>{const tg=target(k,w.id);w.ex[i]={id:k,w:tg.w,tr:tg.tr,sets:Array.from({length:tg.n},()=>({r:tg.tr,done:false}))}});closeSheet();toast(`${from||''} ⇄ ${EX[k].he}`);break}
   case 'finish':finish();break;
   case 'rest-add':restEnd+=15000;tickRest();break;
   case 'rest-x':clearInterval(restI);restEl.hidden=true;break;
